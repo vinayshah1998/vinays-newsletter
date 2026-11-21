@@ -37,6 +37,13 @@
       "coverage": "Nov 7–13",
       "dek": "Twenty-six bookmarks: a record player simulated down to the stylus, agents that listen without being @-mentioned, a Rust desktop-app spring, Railway's full breach post-mortem, and a frog riding an alligator.",
       "bookmarks": 26
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Bookmark Digest, Nov 21, 2026: Code Mode, Seven Ways",
+      "coverage": "Nov 14–20",
+      "dek": "Sixty-nine bookmarks: every harness running Code Mode in a different sandbox, CI pipelines squeezed under a minute, a message board for agents, Claude Code on verification, and real sunlight on a Mac wallpaper.",
+      "bookmarks": 69
     }
   ]
 }

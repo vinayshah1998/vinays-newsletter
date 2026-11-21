@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sixty-nine bookmarks: every harness running Code Mode in a different sandbox, CI pipelines squeezed under a minute, a message board for agents, Claude Code on verification, and real sunlight on a Mac wallpaper.">
+<title>Bookmark Digest, Nov 21, 2026: Code Mode, Seven Ways</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Nov 21, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Nov 21, 2026</p>
+<h1>Code Mode, Seven Ways</h1>
+<p class="standfirst">Big week. Everyone discovered the model can write the glue code itself, then argued about which interpreter should run it: Bun's <code>node:vm</code>, V8, QuickJS, Lua, or one Python REPL and nothing else.<br>Meanwhile the agents wrote so many tests that CI became the bottleneck, so half your feed spent the week getting it under a minute. Sixty-nine bookmarks, every one of them, grouped below.</p>
+<p class="dateline"><em>Nov 14–20, 2026 (PT) · 69 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="code-mode-and-the-harness-question"><h2 class="section-label" id="code-mode-and-the-harness-question">Code Mode and the harness question</h2>
+<article class="story lead"><h3><a href="https://x.com/RhysSullivan/status/2121787604215664891">Four harnesses, four ways to run Code Mode</a></h3>
+<p class="meta"><span class="who">Rhys (@RhysSullivan)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread (quote)</span></p>
+<p>Rhys Sullivan, quoting a breakdown of Claude Code's experimental Code Mode (the model writes a bit of JavaScript that batches tool calls instead of calling them one at a time): Claude Code runs it in <code>node:vm</code> in-process in Bun, Codex uses V8, OpenCode a custom interpreter, and Pi uses QuickJS. "Interesting how much variance there is."</p>
+<p class="why"><strong>Why it matters:</strong> If your coding agent is going to batch tool calls this way, this is the survey of sandboxes the big harnesses picked, in one post. The quoted line about it being the N+1 query fix all over again is the right frame.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/NathanFlurry/status/2123525830282522955">Code Mode benchmarks: Lua for tiny, V8 for heavy</a></h3>
+<p class="meta"><span class="who">Nathan Flurry (@NathanFlurry)</span><span class="sep" aria-hidden="true">·</span><span class="type">benchmark thread</span></p>
+<p>Nathan Flurry benchmarked runtimes for Code Mode: Lua wins tiny scripts, V8 wins complex and data-heavy ones, QuickJS is quick for very simple scripts, embedded JS isolates beat standalone processes, and dash beats bash. His caveat: it matters most with hundreds of agents per machine; under 10 MB of RAM and 50 ms you probably won't feel it.</p>
+<p class="why"><strong>Why it matters:</strong> Actual numbers for the runtime choice in the post above. If you ever run many agents per host, this is your cost line.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2123224354729398627">System-one models as harness tools</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>Dillon Mulroy: "system one models as harness tools (esp w/ codemode) are so good. too many people still sleeping on this."</p>
+<p class="why"><strong>Why it matters:</strong> A cheap fast model as a tool inside the loop, not the driver, is a design knob worth testing in your product's harness.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/RayaneRachid_/status/2122024268368380148">Unharnessed: the harness is one Python REPL</a></h3>
+<p class="meta"><span class="who">Rayane (@RayaneRachid_)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch (video)</span></p>
+<p>Rayane Rachid introduces Unharnessed, a harness with a single tool, a Python REPL, "designed for the next generation of models," and claims a new state-of-the-art result on Terminal-Bench 4.0.</p>
+<p class="why"><strong>Why it matters:</strong> The logical end of Code Mode: drop the tool list and give the model a REPL. A useful extreme to compare your own tool surface against.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/guanlan/status/2122698727001637010">FrontierHarness v1.1: switch models, switch harnesses</a></h3>
+<p class="meta"><span class="who">Guanlan Dai (@guanlan)</span><span class="sep" aria-hidden="true">·</span><span class="type">benchmark thread</span></p>
+<p>Guanlan Dai's run: 83B tokens across 27,280 agent runs, each in its own Runta runtime. On any one model, cost per pass varies by up to 4.4x across harnesses. Codex CLI ranks 1st on cost with GLM-5.3 and 10th of 22 with Kimi-K3; only Pi never left the top 6 on cost.</p>
+<p class="why"><strong>Why it matters:</strong> Proof that the harness, not only the model, sets the token bill. That's the part of the stack you own.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mstockton/status/2122487516393554130">Anthropic: you probably don't need subagents</a></h3>
+<p class="meta"><span class="who">Matt Stockton (@mstockton)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary on a blog post</span></p>
+<p>Matt Stockton's notes on an Anthropic post arguing most workflows should be one agent: don't model agents on your org chart, plan mode is dead (keep the plan in the main context), design MCP tools around jobs to be done rather than mirroring your API, eval on full task completion, and if you keep subagents, call them as tools so the main agent controls context.</p>
+<p class="why"><strong>Why it matters:</strong> A checklist you can hold your own agent architecture up to, from the people training the model.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/CalvinGrunewald/status/2123472779559436533">A look inside one engineer's software factory</a></h3>
+<p class="meta"><span class="who">Calvin Grunewald (@CalvinGrunewald)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Calvin Grunewald on how he designed his <a href="https://open.substack.com/pub/thebuildingmachine/p/a-look-inside-the-factory">software factory</a> (with a daemon inspired by @kunchenguid). His tl;dr from building his own harness in June 2026: "it was not hard and anyone can do it," so a harness by itself isn't a moat.</p>
+<p class="why"><strong>Why it matters:</strong> An uncomfortable thesis for anyone building a coding-agent product, written by someone who built one. Good to know the counter-argument cold.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thdxr/status/2121633122491998244">dax on local agents vs cloud agents</a></h3>
+<p class="meta"><span class="who">dax (@thdxr)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread (quote)</span></p>
+<p>dax (OpenCode), answering a post on why people aren't moving to cloud agents: OpenCode runs on your computer, so it works with everyone's setup, but the gaps are real: work should continue when the laptop closes, a laptop can't run 10 Rust builds at once, and you want to pick it up on your phone. Ideas include running agents somewhere cheap like Durable Objects and treating your machine as a remote worker.</p>
+<p class="why"><strong>Why it matters:</strong> The same three problems any coding-agent product hits, stated plainly by a competitor. Worth checking which of the three you've solved.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/exedev/status/2123148060192829569">What makes the new pi durable special?</a></h3>
+<p class="meta"><span class="who">exe.dev (@exedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>exe.dev posted a video asking what makes the new durable pi special. The post itself says nothing beyond the title.</p>
+<p class="why"><strong>Why it matters:</strong> Durable agents that survive restarts are the same problem dax lists above; this is one team's answer, on video.</p>
+</article></div></section>
+<section class="section" aria-labelledby="agents-verified-and-on-the-board"><h2 class="section-label" id="agents-verified-and-on-the-board">Agents, verified and on the board</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2122457608963395586">How the Claude Code team thinks about verification</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Addy Osmani on <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">claude.dev</a>: about 90% of the team's code is written and reviewed by Claude, so verification loops are what let them run dozens of agents instead of one or two. End-to-end, property and differential tests get the attention; a separate rubric grader improved task success by up to 10 points in internal testing on structured file generation.</p>
+<p class="why"><strong>Why it matters:</strong> This is the playbook for the product you're building: cheap tests as the thing that makes delegation scale.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mattzcarey/status/2122815603841040517">everystate: a TLA+ model checker in Rust for agents</a></h3>
+<p class="meta"><span class="who">Matt Carey (@mattzcarey)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch</span></p>
+<p>Matt Carey shipped <code>everystate</code>, a TLA+ model checker in Rust aiming for full TLC compatibility, so you can formally check agent code for races without Java. Use it from the CLI or code.</p>
+<p class="why"><strong>Why it matters:</strong> Formal verification of agent workflows without a JVM. Pairs with the verification post above, at the far rigorous end.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/rauchg/status/2123237505810178434">vercel board: a message board for agents</a></h3>
+<p class="meta"><span class="who">Guillermo Rauch (@rauchg)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch (quote)</span></p>
+<p>Guillermo Rauch on <code>vercel board</code>, a secure message board for people and agents: a shared place for tasks, swarms and software factories, with permissions for both. He calls it "headless Slack (or remember IRC?) for agents," model-, harness- and host-agnostic. Experimental.</p>
+<p class="why"><strong>Why it matters:</strong> Coordination between many agents is the next layer above the harness. A primitive like this could be how your product's agents hand work to each other.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Infoxicador/status/2123821517876212221">MCP Events extension is final in beta</a></h3>
+<p class="meta"><span class="who">Ruben Casas (@Infoxicador)</span><span class="sep" aria-hidden="true">·</span><span class="type">spec news (quote)</span></p>
+<p>Ruben Casas, quoting the announcement that the MCP Events extension is finalised in beta and ready for clients and servers to adopt. He's adding support in Postman for all three delivery methods, webhooks included.</p>
+<p class="why"><strong>Why it matters:</strong> Agents that react to outside events through MCP, not polling. If your agent should wake on a CI failure or a PR comment, this is the spec to read.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thorstenball/status/2123125155568435654">Thorsten Ball's London notes: agent-pilled is a one-way door</a></h3>
+<p class="meta"><span class="who">Thorsten Ball (@thorstenball)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Thorsten Ball after talking with many London engineers: everyone is moving the same way at their own speed, becoming agent-pilled is a one-way door, many orgs still treat agents as "thing that writes code on my computer," and teams are drowning in PRs and review with no process changes yet.</p>
+<p class="why"><strong>Why it matters:</strong> A field report on your customers. The review-queue bottleneck is the product opening.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/AmpCode/status/2123702901444948104">Kill the settings screen, talk to Puck</a></h3>
+<p class="meta"><span class="who">Amp (@AmpCode)</span><span class="sep" aria-hidden="true">·</span><span class="type">podcast clip</span></p>
+<p>From Amp's Raising an Agent S2E8, "Features Are Meaningless Now": @sqs asks what if the only way to change settings in Amp is to talk to Puck; @thorstenball sees risks, then goes further: "why even set a theme if you're just talking to Puck?"</p>
+<p class="why"><strong>Why it matters:</strong> A provocative UX question for any agent product. You have a settings screen; should you?</p>
+</article>
+<article class="story"><h3><a href="https://x.com/bentlegen/status/2123083111315505178">Modem 2.0: an AI PM nobody wanted, rebuilt</a></h3>
+<p class="meta"><span class="who">Ben Vinegar (@bentlegen)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch (video)</span></p>
+<p>Ben Vinegar: "We messed up. We built an AI PM, but nobody wants another agent. They want to use their own." Modem 2.0 finds problems in customer channels, tracks them and follows up when fixes ship, working with the agents people already use.</p>
+<p class="why"><strong>Why it matters:</strong> A clean lesson from a pivot: plug into the user's agent instead of shipping another one.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2121673563489140863">lauren's AIE talk on how the Grok Bot team ships</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">talk (YouTube)</span></p>
+<p>lauren's AI Engineer talk is up: how the Grok Bot team ships quickly without compromising on quality. <a href="https://youtu.be/O_zcc6Xl12g">Watch</a>.</p>
+<p class="why"><strong>Why it matters:</strong> Team-level practices for shipping agent software fast. Close to home.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2123159537016533493">Automate Anything with Grok Bot</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>lauren on how she approaches automation, at work and at home: it's a way of thinking systematically, breaking things into small steps, and Grok Bot can take on the rest.</p>
+<p class="why"><strong>Why it matters:</strong> You're reading a newsletter produced exactly this way, so consider it the manual for the machine.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/aiDotEngineer/status/2122706337641763147">AI Engineer Code Summit, in writing</a></h3>
+<p class="meta"><span class="who">AI.Engineer (@aiDotEngineer)</span><span class="sep" aria-hidden="true">·</span><span class="type">site</span></p>
+<p>AI.Engineer put 50 talks from the <a href="https://ai.engineer/code/2026">Code Summit</a> (Nov 10–12, SF) online as illustrated essays with full transcripts and recordings: coding agents, code review and software factories.</p>
+<p class="why"><strong>Why it matters:</strong> A week of conference in reading form. Skim the code-review and factories talks first.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/aiDotEngineer/status/2123514398438211840">The Sweet Side of the Bitter Lesson</a></h3>
+<p class="meta"><span class="who">AI.Engineer (@aiDotEngineer)</span><span class="sep" aria-hidden="true">·</span><span class="type">talk</span></p>
+<p>@trq212 at AI Engineer on keeping creative control as models improve: readable specs, custom languages, and a software renaissance. Framed around vibe-coding a game until you don't know what your own characters do. <a href="https://youtu.be/xRJMiaUoD_8">Watch</a>.</p>
+<p class="why"><strong>Why it matters:</strong> Specs as the durable artifact when the code is generated. Same idea as verification, from the creative side.</p>
+</article></div></section>
+<section class="section" aria-labelledby="ci-in-under-a-minute"><h2 class="section-label" id="ci-in-under-a-minute">CI in under a minute</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/vincent_koc/status/2122443715440689638">OpenClaw cut CI 95%</a></h3>
+<p class="meta"><span class="who">Vincent Koc (@vincent_koc)</span><span class="sep" aria-hidden="true">·</span><span class="type">essay + appendix</span></p>
+<p>Vincent Koc's <a href="https://vincent.build/openclaw-ci-cost-reduction/">write-up</a>: agents made more code and more tests, so CI became the limit. Blacksmith runner hours went from 158,546 in the September peak week to 21,395 in the latest (86.5% less), and the estimated value of that compute fell 95.5%. The lessons: remove weak tests, balance work, stop repeating setup.</p>
+<p class="why"><strong>Why it matters:</strong> The agent era's real bottleneck in numbers. If your product makes agents write more code, it also makes CI busier.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2123750671795261748">Pontus's CI is now under 1 minute</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Pontus Abrahamsson's list: Vitest to bun test, tsc to bun check, oxlint and oxfmt via bun, shards filled by recorded test time, PRs run only tests the diff can reach, backend built once per process, everything in parallel. "200+ hours of waiting saved every week."</p>
+<p class="why"><strong>Why it matters:</strong> A concrete, copyable recipe. The diff-reachable tests trick is the one to steal.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2123771160261529982">The prompt to get your CI under a minute</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt (image)</span></p>
+<p>Pontus followed up with an updated prompt you can hand an agent to get your own CI under one minute (posted as an image).</p>
+<p class="why"><strong>Why it matters:</strong> Turns the thread above into a task your agent can run on a repo.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Tristan0x/status/2123802919455907947">Frontend CI 4x faster, shipped from the gym</a></h3>
+<p class="meta"><span class="who">Tristan (@Tristan0x)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Tristan had Claude make four changes from his phone between sets: cache <code>node_modules</code> itself (install 52s to 8–16s), typecheck with TypeScript 7, the Go rewrite (22s to 6s), shard Vitest 4 ways, and run only diff-reachable tests on PRs (typical 7–12s). Total went from 4 minutes to about 1.</p>
+<p class="why"><strong>Why it matters:</strong> The same playbook on a different stack, with per-step timings. And a nice demo of phone-driven agent work.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/owickstrom/status/2123389608549343504">Bombadil 0.8.0: faster browser and TUI fuzzing</a></h3>
+<p class="meta"><span class="who">Oskar Wickström (@owickstrom)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>Oskar Wickström: Antithesis's <a href="https://github.com/antithesishq/bombadil/releases/tag/v0.8.0">Bombadil 0.8.0</a> is up to 4x faster for browser fuzzing via chrome-headless-shell and 2x for TUIs, with compressed binary traces. Breaking: the new trace format isn't compatible with older versions; <code>bombadil trace --json</code> gets you JSONL.</p>
+<p class="why"><strong>Why it matters:</strong> Property-based fuzzing of UIs is the kind of cheap verifier the Claude Code post argues for.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dok2001/status/2123697396508954893">@cloudflare/oxlint-config</a></h3>
+<p class="meta"><span class="who">Dane Knecht (@dok2001)</span><span class="sep" aria-hidden="true">·</span><span class="type">npm package</span></p>
+<p>Dane Knecht: Cloudflare's <a href="https://npmx.dev/package/@cloudflare/oxlint-config">Oxlint config</a> for JS and TS is on npm, inspired by Dillon Mulroy's anti-slop rules and built on @cnakazawa's nkzw config; type-aware checks run on the new tsrs beta.</p>
+<p class="why"><strong>Why it matters:</strong> Lint rules aimed at agent-written slop, from a team that ships a lot of TypeScript.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2123761892787175459">deepsec, Vercel's security review harness</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>Dillon Mulroy recommends <a href="https://vercel.com/oss/deepsec">deepsec</a>: it maps security-sensitive surfaces in a repo, picks candidate files with local matchers, sends coding agents through those code paths and revalidates what they find. Start with <code>npx deepsec init</code>.</p>
+<p class="why"><strong>Why it matters:</strong> An agent harness with a narrow job and a revalidation step. Run it on something you own.</p>
+</article></div></section>
+<section class="section" aria-labelledby="terminals-tools-and-the-rex-pane"><h2 class="section-label" id="terminals-tools-and-the-rex-pane">Terminals, tools and the Rex pane</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/almonk/status/2121936261925539992">A great overview of Rex</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>almonk shares a <a href="https://youtu.be/zZYWQRE-0xs">video overview</a> of Rex and "the multiplexer for all work" they're building, which he praises as illustrative design and storytelling.</p>
+<p class="why"><strong>Why it matters:</strong> Rex keeps showing up in your bookmarks; this is the explainer.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/almonk/status/2123044473873588226">rex.ui: interactive scripts in Rex</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">feature (video)</span></p>
+<p>almonk on the new <code>rex.ui</code> primitives: simple methods for building interactive scripts in Rex that need user input, from the workflow of your dreams to a pizza topping selector. He wrote docs for it.</p>
+<p class="why"><strong>Why it matters:</strong> Small UI primitives for agent and terminal workflows, a pattern worth noting for your own product's extension story.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/bedesqui/status/2123170192687558809">The TUI is freed from its shackles</a></h3>
+<p class="meta"><span class="who">Igor bedesqui (@bedesqui)</span><span class="sep" aria-hidden="true">·</span><span class="type">reaction (quote)</span></p>
+<p>Igor bedesqui, quoting the <code>rex.ui</code> post: "fzf, nvim, pi, yazi THE TUI IS FREED FROM ITS SHACKLES."</p>
+<p class="why"><strong>Why it matters:</strong> Enthusiasm from a TUI person is a decent signal that rex.ui hit a real itch.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2123415827294859609">distilled-lua pays off for Rex</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo (image)</span></p>
+<p>Dillon Mulroy used distilled-lua to generate a Twitch client SDK and built a plugin for his Twitch chat in a Rex pane, all in native Lua.</p>
+<p class="why"><strong>Why it matters:</strong> Lua again: the tiny-script runtime from the Code Mode benchmarks, here as an extension language.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/0xfflock/status/2123139118230348272">A native, keyboard-first code review app</a></h3>
+<p class="meta"><span class="who">Dmitriy Kovalenko (@0xfflock)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo (video)</span></p>
+<p>Dmitriy Kovalenko imagines (and shows) a native code review tool that runs a real parser for better diffs, with breadcrumbs, built to help you understand code rather than to brag about being native Rust. The quoted post pitches it as "vim but for code review."</p>
+<p class="why"><strong>Why it matters:</strong> Code review is where Thorsten says teams are drowning. Tools like this are the other half of the fix.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pierrecomputer/status/2123130943838048412">Words: a streaming markdown parser</a></h3>
+<p class="meta"><span class="who">Pierre (@pierrecomputer)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch</span></p>
+<p>Pierre released <code>@pierre/words</code>, a streaming markdown parser for LLM responses: up to 2x faster than md4x and 20x faster than streamdown, with DOM, HTML and ANSI rendering, built-in syntax highlighting and Mermaid.</p>
+<p class="why"><strong>Why it matters:</strong> If your product streams model output into a UI or terminal, this is the parser to benchmark against.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2123261550399995944">screen-relay: remote desktops that feel local</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">experiment (quote)</span></p>
+<p>Chris Tate's new experiment, <code>npm install -g screen-relay</code>: stream and control any desktop from a browser at up to 120 fps and 1080p or higher.</p>
+<p class="why"><strong>Why it matters:</strong> Handy for watching an agent drive a remote machine, or for your own homelab.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2123606302198771818">@emulators/ai: test AI without paying for AI</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">tool</span></p>
+<p>Chris Tate: local OpenAI and Anthropic APIs in emulate, with deterministic but realistic replies: streaming, tool calls, latency, errors and varied responses. Built for CI, local dev and sandboxes.</p>
+<p class="why"><strong>Why it matters:</strong> Deterministic model fakes make agent tests cheap and repeatable. That fits right into the CI section.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2122816672625275030">modern-web-guidance skill for agent-browser</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill</span></p>
+<p>Chris Tate's new skill has your agent look up Chrome's Modern Web Guidance, apply it to your code, then check the result in a real browser: layout shift, reduced motion, dark mode, dialog focus. <code>npx skills add vercel-labs/agent-browser</code>.</p>
+<p class="why"><strong>Why it matters:</strong> A skill that verifies its own work in a browser. Again the theme of the week.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/rauchg/status/2122846434177531945">fx is beautiful</a></h3>
+<p class="meta"><span class="who">Guillermo Rauch (@rauchg)</span><span class="sep" aria-hidden="true">·</span><span class="type">recommendation (image)</span></p>
+<p>Guillermo Rauch: "fx is beautiful, try it out!" The post is an image; it names nothing beyond fx.</p>
+<p class="why"><strong>Why it matters:</strong> Rauch rarely recommends a tool in four words. Open the image to see which fx he means before installing anything.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/p0/status/2122821469449462229">Parallel open-sources its search eval harness</a></h3>
+<p class="meta"><span class="who">Parallel (@p0)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>Parallel open-sourced <code>parallel-search-evals</code>, the harness it uses to measure Parallel Search, test models and run its Search Capability Leaderboard. It works with models on OpenRouter, OpenAI, Anthropic, Google or any OpenAI-compatible endpoint.</p>
+<p class="why"><strong>Why it matters:</strong> A ready eval harness for agent web search, the tool your agent probably calls most.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Rames_Jusso/status/2122465287354409304">A 20x faster reverse-any-video skill</a></h3>
+<p class="meta"><span class="who">James Russo (@Rames_Jusso)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo (video)</span></p>
+<p>James Russo says HyperFrames' reverse-any-video skill beat REA-Video: 81 s vs 1,595 s and an SSIM of 0.96 vs 0.78.</p>
+<p class="why"><strong>Why it matters:</strong> Skills now get benchmarked against each other like libraries. Note the metrics: time plus a similarity score.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/boyney123/status/2123332867862196664">Queues vs streams vs pub/sub</a></h3>
+<p class="meta"><span class="who">David Boyne (@boyney123)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>David Boyne's notes on the difference between queues, streams and pub/sub in event-driven architecture, with links to his visuals for each.</p>
+<p class="why"><strong>Why it matters:</strong> Familiar AWS ground, cleanly drawn; useful to hand to a teammate or an agent.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/0xdierich/status/2123846430632607937">Claude-BugHunter skill bundle</a></h3>
+<p class="meta"><span class="who">Imadierich (@0xdierich)</span><span class="sep" aria-hidden="true">·</span><span class="type">repo</span></p>
+<p>Imadierich says to send your agent <a href="https://github.com/elementalsouls/Claude-BugHunter">Claude-BugHunter</a>, a Claude Code skill bundle for bug hunting and external red-team work, and feed it bug bounty targets.</p>
+<p class="why"><strong>Why it matters:</strong> Treat the "print money" claim as marketing; the repo is a look at how people package offensive-security skills.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/0xSero/status/2123927616105378234">local-ai-registry: one validated recipe per machine</a></h3>
+<p class="meta"><span class="who">0xSero (@0xSero)</span><span class="sep" aria-hidden="true">·</span><span class="type">repo</span></p>
+<p>0xSero asks anyone with 24 GB or more of memory to get the new Inkling running with his skill and push results to <a href="https://github.com/sybil-solutions/local-ai-registry">local-ai-registry</a>, a registry of validated local AI recipes per machine with the evidence attached.</p>
+<p class="why"><strong>Why it matters:</strong> A crowd-sourced answer to "will this model run on my box?" Handy for the homelab.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/badlogicgames/status/2123880585492115873">We promoted developers into architects without telling them</a></h3>
+<p class="meta"><span class="who">Mario Zechner (@badlogicgames)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Mani Doraisamy's <a href="https://manidoraisamy.com/developer-to-architect.html">post</a>: a colleague's vibe-coded logging made a welcome screen take 15 seconds, because each one-line call hid several Google API calls. An architect would have known the cost. Mario Zechner: "recommended reading. sucks for juniors."</p>
+<p class="why"><strong>Why it matters:</strong> The judgment your agents can't supply yet. Worth thinking about who on your team checks it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/obie/status/2123474061934129322">The video old programmer friends keep sending</a></h3>
+<p class="meta"><span class="who">Obie Fernandez (@obie)</span><span class="sep" aria-hidden="true">·</span><span class="type">video (quote)</span></p>
+<p>Obie Fernandez says old programmer friends keep sending him a video pitched as one to "show to anybody that is an old school programmer that hates AI." The post doesn't describe the video.</p>
+<p class="why"><strong>Why it matters:</strong> Unknown content, but a sign of which way the old guard is drifting.</p>
+</article></div></section>
+<section class="section" aria-labelledby="pretty-things-for-screens"><h2 class="section-label" id="pretty-things-for-screens">Pretty things for screens</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/almonk/status/2122421618630623562">Allo, a friendly neighborhood typeface</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">typeface site</span></p>
+<p>almonk on Josh Puckett's <a href="https://allo.joshpuckett.me/">Allo</a>: a variable typeface with weight and roundness axes, warm without being cute, optimized for screens and interfaces.</p>
+<p class="why"><strong>Why it matters:</strong> A UI font with real care in it, for the next time your product needs a voice.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dominikmartn/status/2122691602590413105">Sunstill: real sunlight on your Mac wallpaper</a></h3>
+<p class="meta"><span class="who">Dom (@dominikmartn)</span><span class="sep" aria-hidden="true">·</span><span class="type">Mac app</span></p>
+<p>Dom launched <a href="https://sunstill.app">Sunstill</a>, a live wallpaper of sunlight on a wall that follows the real sun where you are, from first light to night. It can be your screen saver and lock screen too.</p>
+<p class="why"><strong>Why it matters:</strong> A Mac app that does one small thing beautifully. Vintage-Mac energy in a modern wrapper.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Jakubantalik/status/2123457524070273426">Voice: an audio-reactive glow for chat inputs</a></h3>
+<p class="meta"><span class="who">Jakub Antalik (@Jakubantalik)</span><span class="sep" aria-hidden="true">·</span><span class="type">UI library</span></p>
+<p>Jakub Antalik expanded his free <a href="https://libraries.dev/voice">Voice</a> library: a glow that rises with your voice from the bottom of a chat input, with five looks, a tiny emotion recognition model, a processing state and hover effects. React and Swift.</p>
+<p class="why"><strong>Why it matters:</strong> Drop-in voice UI polish if your agent ever takes spoken input.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/asynkimo/status/2121716250820964431">Sprite stacking: pixel art at any angle</a></h3>
+<p class="meta"><span class="who">Kimo (@asynkimo)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo (video)</span></p>
+<p>Kimo shows sprite stacking: layered slices turn flat pixel art to any angle.</p>
+<p class="why"><strong>Why it matters:</strong> An old demoscene-flavored trick that still looks great. Pure vintage-computing joy.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/fofrAI/status/2123387752058368315">fofr gave Kimo's technique to Neon</a></h3>
+<p class="meta"><span class="who">fofr (@fofrAI)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo (video)</span></p>
+<p>fofr: "I gave this technique to Neon and it cooked," quoting their earlier post that thanks Kimo for sharing it and notes "NB 2.1" helped with the result.</p>
+<p class="why"><strong>Why it matters:</strong> Sprite stacking as a prompt for image models: the post above, run through a model.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/appllamaio/status/2123792181429457162">Jakob's law over your need to be different</a></h3>
+<p class="meta"><span class="who">Appllama (@appllamaio)</span><span class="sep" aria-hidden="true">·</span><span class="type">quote post</span></p>
+<p>Appllama, quoting a list of "10 rules" to give your AI agent so it stops making people relearn their iPhone: "jakob's law &gt; your need to be different."</p>
+<p class="why"><strong>Why it matters:</strong> A useful rule for agent-built UIs: match what users already know.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/PaulJun_/status/2122714711095468195">Brand as Infrastructure</a></h3>
+<p class="meta"><span class="who">Paul Jun (@PaulJun_)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>Paul Jun's part two of "Brand as Software": how Ramp's brand team moved senior designers off decks and whitepapers to build the brand system itself.</p>
+<p class="why"><strong>Why it matters:</strong> Brand built like a codebase, from a design lead. A different angle on systems thinking.</p>
+</article></div></section>
+<section class="section" aria-labelledby="interviews-and-learning"><h2 class="section-label" id="interviews-and-learning">Interviews and learning</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/wulfie_bain_/status/2123048855990149275">OpenAI interview tips: technical decomp</a></h3>
+<p class="meta"><span class="who">Wulfie Bain (@wulfie_bain_)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Wulfie Bain (hiring at OpenAI), part 4: discover then design, state assumptions out loud, communicate in structure, don't worry if you don't know things. He says this round has the lowest pass rate in his loop.</p>
+<p class="why"><strong>Why it matters:</strong> Good prep for any senior design round, whether you're in it or running it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ravikiran_dev7/status/2123031123681042775">Interview advice, explained differently</a></h3>
+<p class="meta"><span class="who">Ray (@ravikiran_dev7)</span><span class="sep" aria-hidden="true">·</span><span class="type">image thread</span></p>
+<p>Ray shares interview advice in three images: "I've never seen interview advice explained this way. Especially point 3."</p>
+<p class="why"><strong>Why it matters:</strong> Image-only, so open it to see the points.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ishanxtwt/status/2122971068382212225">An interview loophole</a></h3>
+<p class="meta"><span class="who">Ishan (@ishanxtwt)</span><span class="sep" aria-hidden="true">·</span><span class="type">meme (image)</span></p>
+<p>Ishan: "bro found an interview loophole," with a screenshot.</p>
+<p class="why"><strong>Why it matters:</strong> Light relief in the careers section.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/nichochar/status/2123845350989635752">ari: learn with pen, paper and AI</a></h3>
+<p class="meta"><span class="who">Nicholas Charriere (@nichochar)</span><span class="sep" aria-hidden="true">·</span><span class="type">repo</span></p>
+<p>Nicholas Charriere studies nearly every morning with an AI tutor, mostly doing exercises, and open-sourced it as <a href="https://github.com/nichochar/ari">ari</a> ("learn stuff with pen + paper + AI"). He was replying to someone who studies math in the evenings instead of watching TV.</p>
+<p class="why"><strong>Why it matters:</strong> A tiny self-hostable tutor setup worth trying on something you've meant to learn.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/micahomnd/status/2122133549860139369">A blog for hitting a cognitive wall</a></h3>
+<p class="meta"><span class="who">micah (@micahomnd)</span><span class="sep" aria-hidden="true">·</span><span class="type">recommendation (image)</span></p>
+<p>micah: "I come back to this blog anytime I hit a cognitive wall when learning something." The blog is in a screenshot; the post doesn't name it.</p>
+<p class="why"><strong>Why it matters:</strong> Open the image to see which blog; the post gives no link.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/readswithravi/status/2122551302106554495">"Pressure is a privilege"</a></h3>
+<p class="meta"><span class="who">Reads with Ravi (@readswithravi)</span><span class="sep" aria-hidden="true">·</span><span class="type">quote</span></p>
+<p>Reads with Ravi: "I'm in love with this sentence: 'Pressure is a privilege. It means things are expected of you.'"</p>
+<p class="why"><strong>Why it matters:</strong> Fine for a Monday.</p>
+</article></div></section>
+<section class="section" aria-labelledby="growth-and-go-to-market"><h2 class="section-label" id="growth-and-go-to-market">Growth and go-to-market</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/Kenny_GTM/status/2122396018008609118">How to Become a GTM Engineer</a></h3>
+<p class="meta"><span class="who">Kenny Damian (@Kenny_GTM)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>Kenny Damian's guide: from selling merch to co-founding the GTM agency Frontal after joining ColdIQ as a GTM engineer in February 2025, with example agent prompts for account research and tiering.</p>
+<p class="why"><strong>Why it matters:</strong> If your coding-agent product has a GTM motion, this is how the other side automates it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ankurnagpal/status/2122739283186389300">Using AI to run all my social media</a></h3>
+<p class="meta"><span class="who">Ankur Nagpal (@ankurnagpal)</span><span class="sep" aria-hidden="true">·</span><span class="type">post (quote)</span></p>
+<p>Ankur Nagpal documented his AI setup for social media, claiming 20M+ views in six weeks and 2,000 leads across X, Threads, LinkedIn and Instagram.</p>
+<p class="why"><strong>Why it matters:</strong> His numbers, his claims. Interesting mainly as a picture of Claude Code used outside code.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ankurnagpal/status/2123073466345648537">How I used AI to get 25 million views in 7 weeks</a></h3>
+<p class="meta"><span class="who">Ankur Nagpal (@ankurnagpal)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>Ankur Nagpal's step-by-step version, to "send to your agent": his Threads went from about 1,000 views a week this August after a year of growing it by hand. The article links his paid course.</p>
+<p class="why"><strong>Why it matters:</strong> Same caveat as above; the agent-ready format is the interesting part.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/lizwessel/status/2122766418093732175">Takeaways from a Heads of Marketing dinner</a></h3>
+<p class="meta"><span class="who">Liz Wessel (@lizwessel)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Liz Wessel shares takeaways from a dinner with Heads of Marketing at fast-growing US startups.</p>
+<p class="why"><strong>Why it matters:</strong> A quick read on how marketing leads at fast-growing startups are thinking right now.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/victorgu0/status/2122767295630213543">Making content that drives growth</a></h3>
+<p class="meta"><span class="who">Victor (@victorgu0)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Victor says he scaled socials into Composio's largest growth channel and explains how in a video.</p>
+<p class="why"><strong>Why it matters:</strong> Composio sells agent tooling, so this is how a dev-tools company markets to developers.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/wespreadjam/status/2123186981429809652">Akamai's second website for AI agents</a></h3>
+<p class="meta"><span class="who">jam (@wespreadjam)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>jam's thread claims Akamai built a simplified version of its site served only to AI agents at the same URLs, and says AI search visibility rose 364% and citations 85%. Figures are as stated in the thread.</p>
+<p class="why"><strong>Why it matters:</strong> Agents reading the web is your product's world too; serving them different pages has trade-offs worth thinking through.</p>
+</article></div></section>
+<section class="section" aria-labelledby="everything-else"><h2 class="section-label" id="everything-else">Everything else</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/GergelyOrosz/status/2123795984002232634">Why inference is profitable, per Gergely</a></h3>
+<p class="meta"><span class="who">Gergely Orosz (@GergelyOrosz)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary (quote)</span></p>
+<p>Gergely Orosz, quoting a user surprised that 16B tokens on a $200-a-year plan would cost about $100,000 at per-use rates: KV cache reads are very cheap and speculative decoding makes sessions efficient, and coding uses both heavily.</p>
+<p class="why"><strong>Why it matters:</strong> Good to understand when you price your own product's token use.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/beyang/status/2123517711120785657">How IPOs work, on the day of $ANT</a></h3>
+<p class="meta"><span class="who">Beyang (@beyang)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Beyang congratulates Anthropic on its IPO and posts a conversation with @huaxying on how IPOs work: roadshows, allocations, direct listings, index inclusion, plus SF's historic rainfall and flood insurance.</p>
+<p class="why"><strong>Why it matters:</strong> A 40-minute primer from a fellow engineer, on the week it was news.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/appliedcompute/status/2123635201314283962">Applied Compute: thank you</a></h3>
+<p class="meta"><span class="who">Applied Compute (@appliedcompute)</span><span class="sep" aria-hidden="true">·</span><span class="type">article</span></p>
+<p>Applied Compute says it signed an agreement to be acquired by Palo Alto Networks, and thanks its team, investors and customers.</p>
+<p class="why"><strong>Why it matters:</strong> Another agent company exits into security. Note who's buying.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/RyDawg42/status/2123496519458541832">Robinhood Gold Card and Level 3 merchant data</a></h3>
+<p class="meta"><span class="who">Ryan G (@RyDawg42)</span><span class="sep" aria-hidden="true">·</span><span class="type">post</span></p>
+<p>Ryan G notes Robinhood Gold Card purchases report Level 3 merchant data, so Robinhood can see item-level purchases, and wishes users could see it too (maybe Amex shows it).</p>
+<p class="why"><strong>Why it matters:</strong> A card-data detail most people don't know exists.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/bryan_johnson/status/2122845490652078535">An eye health starter guide</a></h3>
+<p class="meta"><span class="who">Bryan Johnson (@bryan_johnson)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Bryan Johnson posts an eye health starter guide, saying eye hygiene has gone missing from discourse.</p>
+<p class="why"><strong>Why it matters:</strong> For anyone who stares at monitors and soldering irons all day.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Rainmaker1973/status/2122361551998931252">Smart ways to fold your clothes</a></h3>
+<p class="meta"><span class="who">Massimo (@Rainmaker1973)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Massimo shares a video of clothes-folding tricks.</p>
+<p class="why"><strong>Why it matters:</strong> Laundry, solved by the algorithm.</p>
+</article></div></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/NathanFlurry/status/2123525830282522955">Nathan Flurry&#x27;s Code Mode benchmarks</a>.</strong> Read it next to Rhys Sullivan's survey of how Claude Code, Codex, OpenCode and Pi each run Code Mode. Nathan put numbers on the choice: Lua for tiny scripts, V8 for heavy ones, embedded isolates over separate processes, dash over bash. His caveat is the useful part: at under 10 MB and 50 ms it barely matters, until you put hundreds of agents on one box. You're building a coding-agent product, so this is a decision you'll make, and here's the benchmark.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 69 bookmarks saved Nov 14–20 · <a href="../">All issues</a> · <a href="2026-11-14.html">Previous issue: Nov 14, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>
