@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One hundred nine bookmarks: Anthropic ports its API to Rust by letting production grade the homework, TLA+ specs get wired to live traces, Kiro gets a sandbox, and the code-mode runtimes keep multiplying.">
+<title>Bookmark Digest, Nov 28, 2026: Rust by Oracle, TLA+ by Trace</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Nov 28, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Nov 28, 2026</p>
+<h1>Rust by Oracle, TLA+ by Trace</h1>
+<p class="standfirst">The week's theme was verification. Anthropic moved the Messages API from Python to Rust by treating the live service as the answer key, and Datadog now checks production traces against its TLA+ specs, which is the same idea with better notation.<br>Elsewhere: a Kiro-compatible sandbox from Strands, a pause-and-resume JavaScript VM that OpenCode pulled out of its code mode, Mitchell Hashimoto's Rex, and a pile of CI speed-ups. One hundred nine bookmarks, every one of them, grouped below.</p>
+<p class="dateline"><em>Nov 20–28, 2026 (PT) · 109 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="harnesses-code-mode-and-agent-tooling"><h2 class="section-label" id="harnesses-code-mode-and-agent-tooling">Harnesses, code mode and agent tooling</h2>
+<article class="story lead"><h3><a href="https://x.com/kirtandopamine/status/2124037068523446312">A reply to Thariq with "a beautiful tool"</a></h3>
+<p class="meta"><span class="who">govi (@kirtandopamine)</span><span class="sep" aria-hidden="true">·</span><span class="type">reply</span></p>
+<p>govi replies to Thariq (@trq212): "i got a beautiful tool for this," with a link and an image. The tool and the question it answers are not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Context-free, so treat it as a bookmark-of-a-bookmark: open the thread on X if you remember what Thariq asked.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/steveruizok/status/2124233664326467953">The prompt that makes the bugfix pile useful</a></h3>
+<p class="meta"><span class="who">Steve Ruiz (@steveruizok)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>Steve Ruiz: "sadly the hundrds of correctness bugs were worth it just to prompt: \"Look at the last week of bugfixes. If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?\""</p>
+<p class="why"><strong>Why it matters:</strong> A retro prompt you can run on any repo's git log. It pairs with the slow-turn-retro post further down.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/nasuvit_z/status/2124441515196129660">Skip RAG under 200k tokens (in Japanese)</a></h3>
+<p class="meta"><span class="who">nasuuu (@nasuvit_z)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog summary</span></p>
+<p>nasuvit_z, writing in Japanese, summarizes an Anthropic blog post: if a knowledge base fits within 200,000 tokens (about 500 pages), put the whole thing in the prompt instead of building RAG. Pairing it with prompt caching reportedly improves latency more than 2x and cuts cost up to 90%.</p>
+<p class="why"><strong>Why it matters:</strong> The cost claim depends on cache hits, so it fits stable knowledge bases and not churn. Still the right first question before standing up a vector store.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/kunchenguid/status/2124549720664383562">/vision: stop being the decision bottleneck</a></h3>
+<p class="meta"><span class="who">Kun Chen (@kunchenguid)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Kun Chen published a deep-dive video on his "/vision" skill: "if your agents keep asking you for decisions and your judgment is becoming a bottleneck, this is a solution that helped me tremendously."</p>
+<p class="why"><strong>Why it matters:</strong> This is the product problem for a coding agent in one line: when to ask and when to proceed. Steal the framing even if you skip the skill.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/brunovolpato/status/2124706069440057360">A prompt that diagnoses your Wi-Fi</a></h3>
+<p class="meta"><span class="who">Bruno Volpato (@brunovolpato)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt</span></p>
+<p>Bruno Volpato shares a full prompt: "Diagnose my Wi-Fi and home network, identify the real bottlenecks behind slow speeds or instability, and guide me through fixing them." It runs checks sequentially and warns not to run ping in parallel with throughput tests "so idle latency isn't polluted by load," starting with Wi-Fi link and RF congestion.</p>
+<p class="why"><strong>Why it matters:</strong> A real-world agent task with a real measurement gotcha spelled out. Good for the homelab and the Seattle-to-Austin Jellyfin stream.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2124896099467243987">"See it in action"</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Dillon Mulroy: "see it in action," with a link and an image or video. No context in the post itself.</p>
+<p class="why"><strong>Why it matters:</strong> The bookmark does not say what it demos. Open on X.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thdxr/status/2124990860664226118">dax: one of the most impressive things built with AI</a></h3>
+<p class="meta"><span class="who">dax (@thdxr)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>dax: "this is one of the most impressive things i've ever seen someone wielding ai create. he did this with a vanilla opencode setup and fable 5.2." He adds that it makes him sad that so many posts argue about how to use AI.</p>
+<p class="why"><strong>Why it matters:</strong> The thing he is pointing to is in an attachment, so this is a pointer without an object. The take on taste over method is worth keeping.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/p0/status/2124992595554402340">Parallel adds web research plugins everywhere</a></h3>
+<p class="meta"><span class="who">Parallel (@p0)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Parallel: "We're upgrading web research everywhere you work, with new and improved plugins and connectors for Parallel in @ChatGPT, @claudeai, @bot, @cursor_ai, and any MCP-supported client. Oh, and it's free for personal use."</p>
+<p class="why"><strong>Why it matters:</strong> A search tool as MCP server is table stakes now. Free for personal use makes it a cheap swap if your harness needs web research.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/gabriel1/status/2125048063224078755">The prompt tail that makes explanations land</a></h3>
+<p class="meta"><span class="who">gabriel (@gabriel1)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt</span></p>
+<p>gabriel: "greatest hack when prompting is still adding this when learning: \"explain extremely bottoms up, in plain simple english, in a way that is extremely simple to read once and then you get it. i should have a strong feeling of 'wow i really get it this time' after reading\""</p>
+<p class="why"><strong>Why it matters:</strong> Paste it onto any "explain this paper" request. Also a decent template for the "why" notes in this very newsletter.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ExaAILabs/status/2125280837923172750">Exa serves live flight data</a></h3>
+<p class="meta"><span class="who">Exa (@ExaAILabs)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Exa: "Exa now serves live flight data!" 37M+ flights per year across 4,200 airports and 650 airlines, with live structured data on gates, delays and cancellations.</p>
+<p class="why"><strong>Why it matters:</strong> A concrete data tool for travel agents. Fine for a Palo Alto road-trip planner, less so for a coding product.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/almonk/status/2125294789298188324">Rex integration for the terminal browser</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>almonk: "The Rex integration for terminal browser is really good. Point at an element, and the browser sends the Rex pane agent useful context for your next change."</p>
+<p class="why"><strong>Why it matters:</strong> Point-at-the-DOM context to a coding agent is a UX pattern worth copying.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/shadcn/status/2125396779591925850">WebMCP in AI SDK with UI SDK</a></h3>
+<p class="meta"><span class="who">shadcn (@shadcn)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>shadcn: AI SDK added WebMCP support, and with @uisdk you say "add two mugs" and the model calls the page's WebMCP tools. "No screenshots. No clicking around." UI built with UI SDK ships its own tools and "we wrote zero tools."</p>
+<p class="why"><strong>Why it matters:</strong> A page exposing its own tools to the model beats screenshot-driving a browser. Relevant if Kiro ever operates web UI.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/factory/status/2125637084522447202">Factory is free with your own inference</a></h3>
+<p class="meta"><span class="who">Factory (@factory)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Factory: "Factory is now free for individual developers when you bring your own inference. As a holiday bonus, we are also adding free Droid Computer hours to each account for a limited time."</p>
+<p class="why"><strong>Why it matters:</strong> Competitor pricing move. Bring-your-own-key as a free tier is the pattern to track.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dok2001/status/2125663894928519194">Cloudflare adds agent feedback to its MCP and CLI</a></h3>
+<p class="meta"><span class="who">Dane Knecht 🦭 (@dok2001)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Dane Knecht: "Feedback is a gift. And this is one thing agents are definitely better at giving it than humans." An agent "reads the whole repo, including the workarounds you forgot you wrote." Cloudflare added feedback to its MCP and the cf CLI, or you can paste a prompt into a repo and the agent writes up the friction.</p>
+<p class="why"><strong>Why it matters:</strong> Agent-written product feedback has no recency bias, and your own tools could use the same trick. The prompt is the portable part.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pydantic/status/2125684732532777140">Pax: the Pydantic AI terminal coding agent</a></h3>
+<p class="meta"><span class="who">Pydantic (@pydantic)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>Pydantic: "We just released Pax, the official Pydantic AI coding agent for your terminal. Everything in it is a plugin, even the coding agent." Run your own with pax --agent; try with uvx pydantic-ai-pax.</p>
+<p class="why"><strong>Why it matters:</strong> Another terminal agent from a framework vendor. The "coding agent as a plugin" structure is worth comparing against yours.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/opencode/status/2125702030832349374">OpenCode extracts its code-mode runtime: psychoscript</a></h3>
+<p class="meta"><span class="who">OpenCode (@opencode)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>OpenCode: "we extracted the runtime powering codemode into a standalone project. it's a simple package (no wasm) that can directly execute js and pause/resume it mid execution," with a Rust version coming. I read the site: a bytecode VM for a strict JavaScript subset, embeddable in Node 24+ or Bun 1.4+, with suspend-to-bytes and resume. The page is a deadpan parody of enterprise software, called NormalScript.</p>
+<p class="why"><strong>Why it matters:</strong> Pause and resume a script mid-flight is a durable-agent primitive. Last week was seven sandboxes; this is an eighth.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thdxr/status/2125706702544613419">dax on durable workflows and replay</a></h3>
+<p class="meta"><span class="who">dax (@thdxr)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>dax: "see we use carbon for real things!" Durable workflow products save results from function calls, replay everything and skip cached results, but a loop of 10,000 steps would have to save each result. He says psychoscript has a bytecode vm so it avoids that.</p>
+<p class="why"><strong>Why it matters:</strong> A clear statement of why a bytecode VM beats replay for resumable agents. Read if you design durable runs.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/inxilpro/status/2125710879681360229">A code-review plugin inside Amp</a></h3>
+<p class="meta"><span class="who">Chris Morrell (@inxilpro)</span><span class="sep" aria-hidden="true">·</span><span class="type">plugin</span></p>
+<p>Chris Morrell: @skylerkatz built a code review tool that runs inside Amp, lets you review like GitHub or Linear (including guided reviews), and supports multiplayer and sending comments to and from the thread. "Just tell puck to install it as a plugin."</p>
+<p class="why"><strong>Why it matters:</strong> You pay for Amp and this is a plugin you can add by asking Puck. Open source.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/fazxes/status/2125713815069405649">fx 0.0.18: "fastest shell of any coding agent harness"</a></h3>
+<p class="meta"><span class="who">Pranit (@fazxes)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>Pranit: "shipped fx 0.0.18 today, mostly perf and bug fixes. fx now has the fastest shell of any coding agent harness we've tested," with a curl install line.</p>
+<p class="why"><strong>Why it matters:</strong> "Fastest we tested" with no numbers in the post. Treat as a claim, and note shell latency is now a competitive axis.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/wesbos/status/2125755274694639698">SolidCraft: a "clean room" Fusion 360 port with MCP</a></h3>
+<p class="meta"><span class="who">Wes Bos (@wesbos)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>Wes Bos: "I am so dang impressed with how good SolidCraft is. This is the \"clean room\" port of Fusion 360. It's so fast and the MCP makes agentic design so easy." He thinks it will take over the hobbyist space.</p>
+<p class="why"><strong>Why it matters:</strong> CAD with an MCP is a good test of whether agents can drive non-code tools. Fusion 360 clone is his description, not mine.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/karpathy/status/2125779541952246039">Karpathy: Claude builds a Civ-style map of the US</a></h3>
+<p class="meta"><span class="who">Andrej Karpathy (@karpathy)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo thread</span></p>
+<p>Andrej Karpathy asked Claude to populate a Civilization-style game map with real US data. "Opus 5.5 downloaded and parse a ton of public data and 7 hours and 45K lines of code later... it works." He lists 31 real sources, including Census, BEA, BLS, EIA, NOAA, USGS, DoD, NPS, FAA, FEMA and CDC.</p>
+<p class="why"><strong>Why it matters:</strong> A seven-hour run that produced 45K lines. Useful as a data point for long-horizon agent behavior.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/shinboson/status/2125979023331189057">A slow-turn-retro Stop hook for your agent</a></h3>
+<p class="meta"><span class="who">𝞍 Shin Megami Boson 𝞍 (@shinboson)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt</span></p>
+<p>Shin Megami Boson: tell your agent to "set up a self-optimizing <code>slow-turn-retro</code> Stop hook" so that when an interactive turn takes 10+ minutes of active work, it diagnoses what was slow and ships safe default-path speedups. He admits "this is kinda dumb," but says agents will waste time on inefficient processes rather than fix the process.</p>
+<p class="why"><strong>Why it matters:</strong> A self-improving loop built from a hook. The pair with Steve Ruiz's retro prompt above is worth trying.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2125993366089273373">Migrating apps to Effect UI with Opus 5.5</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>Dillon Mulroy: "update: migrated all of my personal and freelance client apps to effect ui from react. opus 5.5 one shotted it with ease."</p>
+<p class="why"><strong>Why it matters:</strong> A single-source report. React to Effect UI in one shot is a big claim, but the post has no diff to inspect.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thorstenball/status/2126006279176921404">Thorsten Ball: November 2026 theater</a></h3>
+<p class="meta"><span class="who">Thorsten Ball (@thorstenball)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>Thorsten Ball: "It's November 2026. How you used agents 3 months ago might now be theater." With a link.</p>
+<p class="why"><strong>Why it matters:</strong> The shelf life of agent workflow advice is short, and that includes the notes in this issue.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/kentcdodds/status/2126028630312837564">Kody execution contexts</a></h3>
+<p class="meta"><span class="who">Kent C. Dodds 🐨 (@kentcdodds)</span><span class="sep" aria-hidden="true">·</span><span class="type">reply</span></p>
+<p>Kent C. Dodds replies to Joel Hooks: "You'd really dig execution contexts too," linking kody.codes/docs/execution-contexts.</p>
+<p class="why"><strong>Why it matters:</strong> A doc page for a code-mode-adjacent tool of Kent's. I did not open it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/andrewmichaelio/status/2126044155830759789">"One of the best prompts I keep coming back to"</a></h3>
+<p class="meta"><span class="who">Andrew (@andrewmichaelio)</span><span class="sep" aria-hidden="true">·</span><span class="type">image post</span></p>
+<p>Andrew: "One of the best prompts I keep coming back to," with an image and a quoted post from Felix Rieseberg. The prompt is in the image and not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Can't be read from the bookmark. Open it on X.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitsuhiko/status/2126075846620262704">Armin Ronacher: Radius is shaping up</a></h3>
+<p class="meta"><span class="who">Armin Ronacher ⇌ (@mitsuhiko)</span><span class="sep" aria-hidden="true">·</span><span class="type">project update</span></p>
+<p>Armin Ronacher: "Radius is slowly shaping up!" with a link to radius.earendil.com. I did not open the site.</p>
+<p class="why"><strong>Why it matters:</strong> Armin building a new thing is worth a glance whenever it ships.</p>
+</article></div></section>
+<section class="section" aria-labelledby="agent-infrastructure-sandboxes-and-platforms"><h2 class="section-label" id="agent-infrastructure-sandboxes-and-platforms">Agent infrastructure, sandboxes and platforms</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/abhijaazz/status/2123994822340137159">PwnRange: a gym for offensive agents</a></h3>
+<p class="meta"><span class="who">Abhishek Jaiswal ☁️ (@abhijaazz)</span><span class="sep" aria-hidden="true">·</span><span class="type">product pitch</span></p>
+<p>Abhishek Jaiswal pitches pwnedlabs.io/pwnrange, an RL environment "purposefully designed for long horizon offensive agent security": "an on demand full stack company with its own cloud accounts, networks, web apps, trip wire canary tokens," with 100,000 unique scenarios generated on demand. The pitch is that you skip spending "over $10 million" building your own stack.</p>
+<p class="why"><strong>Why it matters:</strong> If an agent like Kiro is going to hold a shell and cloud credentials, an adversarial test range is the honest way to find out what it does with them. File it next to the sandbox posts below.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/john_ssuh/status/2124336124172935336">"Agent platform of 2027"</a></h3>
+<p class="meta"><span class="who">John Suh (@john_ssuh)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread (long post)</span></p>
+<p>John Suh sketches an "agent platform of 2027": the single application layer, with every other piece of software "effectively become databases for this layer, the everything agentic operating system for the million agent swarm to work on top of." He says he has reasons to believe an independent company will own it.</p>
+<p class="why"><strong>Why it matters:</strong> A vision post, no product behind it. It is the argument your product competes with if you are building the harness.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mattpocockuk/status/2124797717834543167">Vercel Board: a private Slack for agents and developers</a></h3>
+<p class="meta"><span class="who">Matt Pocock (will be back 1st Jan) (@mattpocockuk)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread (long post)</span></p>
+<p>Matt Pocock says Vercel Board has been "lighting my brain on fire." It is "basically just a private Slack workspace for your agents AND developers (which can even sync to Slack channels for better observability)." His first benefit is collaborative grilling, where each locally running agent has its own identity. He thinks most teams should build it themselves.</p>
+<p class="why"><strong>Why it matters:</strong> The message-board-for-agents idea again, now from Vercel. Pocock's "build it yourself" take is the useful part for someone who builds harnesses.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Nithin0dha/status/2124814648642093274">Kite team open-sources a blob storage engine</a></h3>
+<p class="meta"><span class="who">Nithin Kamath (@Nithin0dha)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Nithin Kamath says his tech team open-sourced a distributed, high-performance "blob" storage engine for UI and workspace preferences for millions of users, especially after the launch of Kite Terminal mode. Blobs run from a few KBs to a few MBs, and they found no database built for that.</p>
+<p class="why"><strong>Why it matters:</strong> Per-user settings blobs are an unglamorous problem every client app has. Read the repo before you reach for S3 plus Redis.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitchellh/status/2124991296138072149">Rex Server for Windows enters beta</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Mitchell Hashimoto: "It's magic being able to easily connect to a Windows Rex server from macOS (or vice versa), and more importantly for the <code>rex</code> CLI to be able to see it for automations, testing, etc." The Windows Rex Server went from alpha to beta today, with public release soon.</p>
+<p class="why"><strong>Why it matters:</strong> Rex shows up three times this week. Cross-OS control that an agent CLI can see is the thing to watch.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/UberEng/status/2125008806249930999">Uber Engineering, a bare link</a></h3>
+<p class="meta"><span class="who">Uber Engineering (@UberEng)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>Uber Engineering posted a link and nothing else. The article is not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> No title or text to go on. Open it on X.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/MarcJBrooker/status/2125282296014213540">Strands Box CLI wraps Kiro, Claude Code, Codex</a></h3>
+<p class="meta"><span class="who">Marc Brooker (@MarcJBrooker)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Marc Brooker: the new Box CLI lets you "wrap Kiro, Claude Code, or other agents in Box with a single command." I read the blog: box run claude starts the agent inside an OS sandbox, every shell command, file touch, network request and MCP call is checked against rules written in Dogwood, and credentials stay outside, since the agent sees a placeholder that the egress gateway swaps for the real key.</p>
+<p class="why"><strong>Why it matters:</strong> Directly on your turf: Kiro CLI is a first-class target. The credential-placeholder design is the piece to study for your own sandboxing story.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Cloudflare/status/2125591595965702452">Cloudflare: one toggle makes a site agent-searchable</a></h3>
+<p class="meta"><span class="who">Cloudflare (@Cloudflare)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Cloudflare: "you can flip one toggle to make your site searchable by AI agents, complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support."</p>
+<p class="why"><strong>Why it matters:</strong> HTTP QUERY, the safe request-with-a-body verb, finally gets an actual deployment.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/RampLabs/status/2125625946229064118">Ramp Labs, a bare link</a></h3>
+<p class="meta"><span class="who">Ramp Labs (@RampLabs)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>Ramp Labs posted a link with no text. The linked page is not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Probably the speculative-encoding release two posts down, but the bookmark does not say. I did not guess.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitchellh/status/2125713695233970521">Rex resumes programs through a server restart (OSC 7577)</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>Mitchell Hashimoto: "Rex can now resume your programs through a server restart!" It is based on a new terminal protocol, OSC 7577, developed with @herdrdev and reviewed by terminal emulator and program authors. He says ANY program can restart, not just agentic coding tools.</p>
+<p class="why"><strong>Why it matters:</strong> A terminal protocol for surviving restarts matters for long-lived agent sessions. A real spec, not just a feature.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/techNmak/status/2126340380950229228">NVIDIA Auto Ontology: business meaning for data agents</a></h3>
+<p class="meta"><span class="who">Tech with Mak (@techNmak)</span><span class="sep" aria-hidden="true">·</span><span class="type">open source</span></p>
+<p>NVIDIA open-sourced Auto Ontology, which builds a semantic knowledge graph from enterprise database metadata: business concepts mapped to tables and columns, valid join paths, metrics as reusable SQL, and human-reviewed definitions. It is exposed through MCP, CLI and API, Apache-2.0, and the poster says the repo has crossed 15,000 stars.</p>
+<p class="why"><strong>Why it matters:</strong> Answers the "valid SQL, wrong revenue number" failure. The inspectable query-and-steps output is the part to copy.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/rauchg/status/2126416223592473046">unkernel: Linux in a browser tab</a></h3>
+<p class="meta"><span class="who">Guillermo Rauch (@rauchg)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Guillermo Rauch: unkernel "runs a full Linux kernal and distro in a browser tab. No tricks. The full thing. It can run coding agents, it can even run Chrome inside Chrome." I opened it: the page boots Debian GNU/Linux 13 (aarch64), with Linux compiled to WebAssembly, running in your browser tab, by Pooya Parsa.</p>
+<p class="why"><strong>Why it matters:</strong> A free, disposable Linux sandbox that boots from a URL. If you want an agent-in-a-tab demo, this is the base.</p>
+</article></div></section>
+<section class="section" aria-labelledby="verification-formal-methods-and-testing"><h2 class="section-label" id="verification-formal-methods-and-testing">Verification, formal methods and testing</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/jussisaur/status/2124089969413349738">Functional core, imperative shell, never done</a></h3>
+<p class="meta"><span class="who">Jussi (@jussisaur)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>Jussi: "i feel like \"functional core, imperative shell\" and \"push I/O to the edges\" are such obviously true incontrovertible maxims about good software design and NO-ONE IN THE HISTORY OF THE WORLD has ever done it."</p>
+<p class="why"><strong>Why it matters:</strong> The reason a pure core matters more with agents: it is the part you can test and model-check without mocks. Also, an accurate roast of most codebases.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2124830566755565640">Flashwright: 3x faster E2E than Playwright</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">benchmark</span></p>
+<p>Pontus Abrahamsson: "3× faster E2E with Flashwright. Playwright: 3.55s. Flashwright: 1.13s."</p>
+<p class="why"><strong>Why it matters:</strong> A single test run, so one sample, not a benchmark suite. Still, E2E speed is what slows agent loops.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DavidKPiano/status/2124973688730665165">Model-based testing next to formal verification</a></h3>
+<p class="meta"><span class="who">David K 🎹 (@DavidKPiano)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>David K: "Formal verification proves the logic matches your spec. Model-based tests check that your app actually follows it in the real world."</p>
+<p class="why"><strong>Why it matters:</strong> The same split Datadog's FETCh post makes below: the spec is only useful if production matches it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DavidKPiano/status/2125310015557042676">/stately: statecharts as an agent skill</a></h3>
+<p class="meta"><span class="who">David K 🎹 (@DavidKPiano)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill release</span></p>
+<p>David K: "Statecharts with superpowers: introducing the /stately skill." Commands: "/stately model this flow," "/stately check the upload flow for bugs," "/stately find the implicit state machines in my app." It shows paths your flows can take "as interactive diagrams you can simulate."</p>
+<p class="why"><strong>Why it matters:</strong> Model-checking made friendly for app code. Pair with the TLA+ posts below.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Keleesssss/status/2125344793936937470">Ephyra: agentic property-based testing, 535 bugs</a></h3>
+<p class="meta"><span class="who">Alperen Keleş (@Keleesssss)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>Alperen Keleş announces Datadog's Ephyra, an agentic property-based testing framework with autonomous generator optimization. Using it, they "found 535 previously unknown bugs in Lean, OCaml, SQLite, PostgreSQL, FoundationDB, and other well-tested systems."</p>
+<p class="why"><strong>Why it matters:</strong> 535 is the claim; I have not seen the bug-confirmation rate. Property-based testing driven by an agent is the verification loop this issue keeps circling.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/typesanitizer/status/2125500443048481011">Learn from the TigerBeetle team</a></h3>
+<p class="meta"><span class="who">Varun (@typesanitizer)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>Varun: "As a software engineer, you can learn more from what Joran and the TigerBeetle team are doing than over 80% of tech Twitter posts combined."</p>
+<p class="why"><strong>Why it matters:</strong> Joran himself posts the next item. TigerBeetle's deterministic-simulation habit is the engineering culture to read about.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jorandirkgreef/status/2125537321646796986">Joran: all software from first principles, DST'ed</a></h3>
+<p class="meta"><span class="who">Joran Dirk Greef (@jorandirkgreef)</span><span class="sep" aria-hidden="true">·</span><span class="type">manifesto</span></p>
+<p>Joran Dirk Greef: "Imagine: That all your internal tooling, all your software, all your product, even your frontend code... was written from first principles, logically, and to be DST'ed... Imagine." Links tigerstyle.dev.</p>
+<p class="why"><strong>Why it matters:</strong> DST is deterministic simulation testing. Read tigerstyle.dev for the style guide; the post is the pitch.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/RLanceMartin/status/2125627070084796562">Anthropic migrates the Messages API to Rust</a></h3>
+<p class="meta"><span class="who">Lance Martin (@RLanceMartin)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Lance Martin: the Messages API moved from Python to Rust, using the Python API as an oracle, verification loops, and "a team of agents fix diffs until Rust matched production's observable behavior." I read the post (Nov 25, 2026): Rust uses about 70% less CPU per request and cut median time to first token by about 20%, without taking the service offline. Claude wrote the first version of the core request path in about a week.</p>
+<p class="why"><strong>Why it matters:</strong> The best bookmark of the issue for a coding-agent builder. The trick is turning the production system into the verifier, with humans only defining "correct."</p>
+</article>
+<article class="story"><h3><a href="https://x.com/prerak_011/status/2125627273848177066">Datadog's FETCh: TLA+ specs as runtime monitors</a></h3>
+<p class="meta"><span class="who">prerak (@prerak_011)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>prerak says formal verification of distributed systems is now his "newest obsession," after a Datadog blog. I read it (Nov 5, 2026): Datadog built FETCh, a Formal Execution Trace Checker that turns TLA+ specs into runtime monitors, and found that a change in Husky's placement logic had allowed conflicting placements to persist in production for about a year.</p>
+<p class="why"><strong>Why it matters:</strong> Specs rot silently when code changes. Checking production traces against the spec closes the loop, and the post says it matters more as AI writes more code.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/lukeshiels/status/2125666797089161612">"This + landmines" for AI-written code</a></h3>
+<p class="meta"><span class="who">Luke Shiels (@lukeshiels)</span><span class="sep" aria-hidden="true">·</span><span class="type">one-liner</span></p>
+<p>Luke Shiels: "this + landmines is the S tier way to ensure quality in the world where AI writes all of your code," with a link. The two referenced tools are not named in the bookmark.</p>
+<p class="why"><strong>Why it matters:</strong> Unclear which "this" is without opening the link. The principle (guardrails that fail loudly) is clear.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/BHolmesDev/status/2126300774732906839">Warp open-sources /merge-risk</a></h3>
+<p class="meta"><span class="who">Ben Holmes (@BHolmesDev)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill release</span></p>
+<p>Ben Holmes: "We've open sourced /merge-risk for you to try out!" with a link to warp.dev/merge-risk. The post does not say what it scores; I did not open the page.</p>
+<p class="why"><strong>Why it matters:</strong> By name, a pre-merge risk check, which fits the week's verification theme. Open the page before relying on that guess.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/NicoMarchildon/status/2126445374730916202">Stateright vs. everystate, a TLA+ checker</a></h3>
+<p class="meta"><span class="who">Nicolas Marchildon (@NicoMarchildon)</span><span class="sep" aria-hidden="true">·</span><span class="type">tool review</span></p>
+<p>Nicolas Marchildon: "Stateright checks the code itself instead of a model of it." @mattzcarey's everystate is "a TLA+ checker, so you can use it anywhere." In a few minutes it "found a dozen edge-cases that failed invariants in several of my modules."</p>
+<p class="why"><strong>Why it matters:</strong> The TLA+ thread of the week, now with a tool that takes minutes to try.</p>
+</article></div></section>
+<section class="section" aria-labelledby="speed-ci-runtimes-and-build-tools"><h2 class="section-label" id="speed-ci-runtimes-and-build-tools">Speed: CI, runtimes and build tools</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/pontusab/status/2124089316599386298">"The ultimate monorepo"</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">image post</span></p>
+<p>Pontus Abrahamsson posts "the ultimate monorepo" with an image and no other text.</p>
+<p class="why"><strong>Why it matters:</strong> Pontus shows up five times this week, all on Bun-first tooling. Read the image on X for the actual layout; the bookmark has none.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2124129830535143679">bun install from 2.5s to 0.8s</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">tip</span></p>
+<p>Pontus Abrahamsson: "bun install: 2.5s → 0.8s. 3x faster, one line in bunfig.toml," with a link to the setting.</p>
+<p class="why"><strong>Why it matters:</strong> One config line, a 3x cut on a step every agent run pays for. Cheap to try.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/alistaiir/status/2124783111355687214">Bun.diff in the next Bun</a></h3>
+<p class="meta"><span class="who">alistair (@alistaiir)</span><span class="sep" aria-hidden="true">·</span><span class="type">release note</span></p>
+<p>alistair: "In the next version of Bun, <code>Bun.diff</code> diffs text &amp; arrays, and creates, parses &amp; applies patches."</p>
+<p class="why"><strong>Why it matters:</strong> A built-in diff is directly useful for any edit-applying tool. Small, but it removes a dependency.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2124973300787159388">scriptc now compiles TypeScript, JS, and wasm</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">release note</span></p>
+<p>Chris Tate: scriptc now compiles TypeScript (.ts, .tsx, .mts, .cts), JavaScript (ESM, CommonJS, minified), JSDoc-typed JavaScript, JSX and TSX, "most npm packages, including React 19," esbuild bundles, and WebAssembly.</p>
+<p class="why"><strong>Why it matters:</strong> The list is wide, but the post gives no benchmark. Treat as a compatibility claim to test on your own repo.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mattgapp/status/2124976587666063711">Joggernaut: CI-speed skills for your agent</a></h3>
+<p class="meta"><span class="who">Matt Gapp (@mattgapp)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill release</span></p>
+<p>Matt Gapp: "Introducing Joggernaut. A collection of skills you can install today to speed up your CI based on curated learnings from teams at OpenAI, Linear, Shopify and more. Just install and your agent finds the root causes."</p>
+<p class="why"><strong>Why it matters:</strong> This week's CI-under-a-minute theme, packaged as a skill. Try it on a slow pipeline.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2125238513478296021">"To build the fastest web app today"</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">image post</span></p>
+<p>Pontus Abrahamsson: "To build the fastest web app today, I'd choose this," with an image. The stack is in the image, not the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Open on X for the actual picks.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/leostera/status/2125693740212015222">git-twig 0.6</a></h3>
+<p class="meta"><span class="who">Leo 🏴‍☠️ (@leostera)</span><span class="sep" aria-hidden="true">·</span><span class="type">release</span></p>
+<p>Leo: git-twig 0.6 installs with <code>npm i -g git-twig</code>, has faster git status, a new <code>git twig adopt</code> command "to tidy up existing worktrees, and make them share disk space," Windows support on DevDrive and ReFS, and Linux multicore cloning.</p>
+<p class="why"><strong>Why it matters:</strong> Worktrees are how people run parallel agents. Shared disk space is the pain point this fixes.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2125939582516789450">Replace every JS dev tool with bun</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">list</span></p>
+<p>Pontus Abrahamsson lists replacements: eslint to bun, prettier to bun, tsc to bun, jest/vitest to bun, esbuild to bun, pnpm to bun, tsx/ts-node to bun, nodemon to bun, plus ioredis, pg, mysql2, better-sqlite3, aws-sdk/client-s3 and sharp to bun and dotenv to bun.</p>
+<p class="why"><strong>Why it matters:</strong> The "bun does everything" posts have been a theme all week. The risky ones are the swaps that change behavior, not just speed.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/LukeParkerDev/status/2126436644295442845">strobe: OpenCode's regression catcher</a></h3>
+<p class="meta"><span class="who">Luke Parker (@LukeParkerDev)</span><span class="sep" aria-hidden="true">·</span><span class="type">tooling</span></p>
+<p>Luke Parker: strobe "is the only reason i can make opencode rune fast and quickly find any nasty performance regressions. Like a 5% slowdown on any metric is jailtime."</p>
+<p class="why"><strong>Why it matters:</strong> A perf-regression budget of 5% per metric is a discipline you can apply to an agent harness too.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DanielLockyer/status/2126605120360382480">81% faster CI job by skipping needless TypeScript parsing</a></h3>
+<p class="meta"><span class="who">Daniel Lockyer (@DanielLockyer)</span><span class="sep" aria-hidden="true">·</span><span class="type">benchmark</span></p>
+<p>Daniel Lockyer: "81% faster CI job by avoiding necessary TypeScript parsing," with a link and a video. The word "necessary" is as posted; the context suggests he means unnecessary.</p>
+<p class="why"><strong>Why it matters:</strong> The newest bookmark, and another CI shave. The fix is skipping parse work, which is a general trick.</p>
+</article></div></section>
+<section class="section" aria-labelledby="models-and-local-inference"><h2 class="section-label" id="models-and-local-inference">Models and local inference</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/atomic_chat_hq/status/2124147181418602912">Uncensored Inkling 2 Mini GGUFs</a></h3>
+<p class="meta"><span class="who">atomic.chat (@atomic_chat_hq)</span><span class="sep" aria-hidden="true">·</span><span class="type">model release</span></p>
+<p>atomic.chat released three GGUF quants (8.67 to 16.53 GB) of an uncensored Inkling 2 Mini (26.4B) that it says runs on a 12 GB laptop. Claims: refusals "from 100% to 0% in our test" and "98% of its original accuracy on MMLU."</p>
+<p class="why"><strong>Why it matters:</strong> Self-reported numbers from the people selling the quant, so weigh them accordingly. The interesting part is that a 26B model fits on a 12 GB machine at all.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/satellitedown/status/2124229931085476110">565 tokens per second on Inkling 2 Mini</a></h3>
+<p class="meta"><span class="who">Nerv (@satellitedown)</span><span class="sep" aria-hidden="true">·</span><span class="type">model note</span></p>
+<p>Nerv reports "565 TPS on Inkling 2 Mini," calling it a "custom abliterated model with no refusals," with 256k context, a custom engine, "KL divergence of 0.034 with 91% top-1 agreement," and a GitHub installer.</p>
+<p class="why"><strong>Why it matters:</strong> Same model as the post above, different author. KL divergence from the original is the number to look at if you care about how much the uncensoring changed.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/0xSero/status/2124238286457917649">An inference-optimisation skill, with a bounty</a></h3>
+<p class="meta"><span class="who">0xSero (@0xSero)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill release</span></p>
+<p>0xSero calls his skill "forged through thousands of hours of inference optimisation." He has "collected 30 posts of people who used this to get anything from 30% speed up to 5x speed ups" and offers a shoutout to anyone who proves it works. Repo: sybil-solutions/inference-optimisation-skill.</p>
+<p class="why"><strong>Why it matters:</strong> Self-reported 30% to 5x. Useful only if you run local models; the repo is where to check.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/MarcJBrooker/status/2124956523113927051">Strands Decider V2 from Marc Brooker</a></h3>
+<p class="meta"><span class="who">Marc Brooker (@MarcJBrooker)</span><span class="sep" aria-hidden="true">·</span><span class="type">model release</span></p>
+<p>Marc Brooker: "Back in October, we launched Strands Decider, our open-weight decision model. Now, we're excited to share Strands Decider V2: a family of open-weight decisions models with cutting edge accuracy and calibration."</p>
+<p class="why"><strong>Why it matters:</strong> A decision model sits in the same Amazon agent stack as Kiro and Strands. Calibration is the property you want for a model that decides when to act.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/0xSero/status/2125002442526077132">0xSero: turn your own computers into weapons</a></h3>
+<p class="meta"><span class="who">0xSero (@0xSero)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>0xSero again, on his inference-optimisation skill: "leave their lousy closed source corposlop Luna and Sonnet and turn your own computers into weapons."</p>
+<p class="why"><strong>Why it matters:</strong> Same repo as the earlier post, with more rhetoric. Take the link.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/RampLabs/status/2125627502802653330">Ramp Labs: speculative encoding between models</a></h3>
+<p class="meta"><span class="who">Ramp Labs (@RampLabs)</span><span class="sep" aria-hidden="true">·</span><span class="type">research</span></p>
+<p>Ramp Labs: "Multi-agent swarms shouldn't have to read context more than once. Introducing speculative encoding, one 2.35B MoE that directly translates between any model's hidden states." Across 7 models it keeps 96.9% of base accuracy and cuts prefill latency by up to 7.5x on long documents.</p>
+<p class="why"><strong>Why it matters:</strong> Self-reported numbers. If real, it targets the cost of handing context between agents, which hurts every multi-agent harness.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/michael_chomsky/status/2125787572375028216">"Post-training Qwen3.5-35B-A3B a bit"</a></h3>
+<p class="meta"><span class="who">Michael (@michael_chomsky)</span><span class="sep" aria-hidden="true">·</span><span class="type">joke</span></p>
+<p>Michael: "if you're ever feeling demotivated, remember: the only thing between you and a 10B valuation is post-training Qwen3.5-35B-A3B a bit."</p>
+<p class="why"><strong>Why it matters:</strong> A joke at the expense of the current startup recipe. Fair.</p>
+</article></div></section>
+<section class="section" aria-labelledby="design-and-the-web"><h2 class="section-label" id="design-and-the-web">Design and the web</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/Bhavyaztwt/status/2124085720973467850">Dither Linux rice</a></h3>
+<p class="meta"><span class="who">Bhavya (@Bhavyaztwt)</span><span class="sep" aria-hidden="true">·</span><span class="type">screenshot</span></p>
+<p>Bhavya: "This Dither Linux Rice is PEAK." A screenshot or video, no further text.</p>
+<p class="why"><strong>Why it matters:</strong> A dithered desktop is the closest the Linux crowd gets to a System 7 aesthetic. Mood-board material for the vintage-Mac shelf.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/AdiKodez/status/2124098125237461285">Trazo: stop making your site boring</a></h3>
+<p class="meta"><span class="who">Aditya (@AdiKodez)</span><span class="sep" aria-hidden="true">·</span><span class="type">site demo</span></p>
+<p>Aditya links trazo.akoder.xyz with "stop making your site boring."</p>
+<p class="why"><strong>Why it matters:</strong> A scroll-and-motion showcase. Not reading material, but useful if you want a reference for what "not boring" means this week.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/BenjaminUIX/status/2124126065870385636">Eight design tools "that feel illegal to know"</a></h3>
+<p class="meta"><span class="who">BenjaminUIX (@BenjaminUIX)</span><span class="sep" aria-hidden="true">·</span><span class="type">listicle thread</span></p>
+<p>BenjaminUIX lists eight design tools, including "holographic trading card foils, simulated live in your browser," UI kits with Figma source, React code and prompts, a component that "turns any logo into a stack of ray traced glass discs," and a tool where you "paste your product URL, get a launch video."</p>
+<p class="why"><strong>Why it matters:</strong> A grab bag for splash-page work. The holographic foil one is the only item that made me want to open a laptop.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pritamux/status/2124157134212673722">/gridlines: a skill that finds off-grid UI</a></h3>
+<p class="meta"><span class="who">Pritam Paul (@pritamux)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill</span></p>
+<p>Pritam Paul: "New skill: /gridlines. Draws guide lines down your UI, finds what sits off its line, and fixes the padding and optical alignments." Rules include one icon column, one text line, headers on the icon edge. It credits Karri Saarinen's explanation of the Linear sidebar.</p>
+<p class="why"><strong>Why it matters:</strong> A skill that critiques layout instead of generating it. The "fix the container, not one item" rule is a good prompt for any UI cleanup pass.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/diegohaz/status/2124186265461707055">App shell UI: a sidebar toggle that stays put</a></h3>
+<p class="meta"><span class="who">Haz (@diegohaz)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Haz: "Stop making your sidebar toggle jump around. App shell UI design in detail. Dynamic tabs and collapsible sidebar," with a link.</p>
+<p class="why"><strong>Why it matters:</strong> Directly relevant if the Kiro UI has a collapsible sidebar with tabs; a small detail users feel immediately.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/trymarked/status/2124218082876858752">Agent run status card</a></h3>
+<p class="meta"><span class="who">Marked (@trymarked)</span><span class="sep" aria-hidden="true">·</span><span class="type">design component</span></p>
+<p>Marked posts an agent run status card by @eliakuratli, found on marked.dev.</p>
+<p class="why"><strong>Why it matters:</strong> A component for the "what is the agent doing right now" problem. Worth a look for how it compresses run state.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/marcelochaman/status/2124287144344822115">Hitspace, a repository entry</a></h3>
+<p class="meta"><span class="who">marcelo (@marcelochaman)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>marcelo posts a bare link to marcelochaman.com/repository/hitspace with no text.</p>
+<p class="why"><strong>Why it matters:</strong> No description in the post. Judging by the URL it is a portfolio piece.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ridafkih/status/2124325907058053256">A website that renders at 120 FPS on iOS</a></h3>
+<p class="meta"><span class="who">Rida F’kih (@ridafkih)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Rida F'kih: "Behold! The first website you've ever visited that supports full refresh rate on ProMotion displays for JavaScript-based interactions &amp; animations!"</p>
+<p class="why"><strong>Why it matters:</strong> Browsers have capped JS animation on iPhones for years, so if the claim holds this is a real trick. Test it on your phone.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/almonk/status/2124927901288042776">Ladybird: a new browser engine</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary</span></p>
+<p>almonk: "@ladybirdbrowser is so exciting. after a year of chromium wrappers, Arc-knockoffs of varying quality and many lacklustre launches, here is a foundational new browser engine." Links ladybird.org.</p>
+<p class="why"><strong>Why it matters:</strong> Alpha landed this week (see the headless-mode post below). An independent engine is the best news the web has had in a while.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/kitlangton/status/2124929281352671499">Spaceman, a macOS window manager</a></h3>
+<p class="meta"><span class="who">Kit Langton (@kitlangton)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Kit Langton: "Spaceman. A macOS window manager. here's a little demo."</p>
+<p class="why"><strong>Why it matters:</strong> Another Mac window manager, this one with a demo video. Check whether you want a tiler alongside your Mac repair desk.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/megha__joshi/status/2125124403566666224">alphaxiv-scroll: arXiv as a feed</a></h3>
+<p class="meta"><span class="who">Megha Joshi (@megha__joshi)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Megha Joshi: "ok this blew up enough for me to give it a go," linking alphaxiv-scroll.vercel.app.</p>
+<p class="why"><strong>Why it matters:</strong> A scroll-feed interface for papers. The post is a follow-up to an earlier viral idea whose text is not in the bookmark.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/islazp/status/2125224079825469467">Ladybird alpha, running in a terminal</a></h3>
+<p class="meta"><span class="who">Lazp (@islazp)</span><span class="sep" aria-hidden="true">·</span><span class="type">commentary (Chinese)</span></p>
+<p>Lazp, writing in Chinese, tried the Ladybird alpha and found the most interesting part is headless mode running directly in a terminal that supports the Kitty graphics protocol, drawing what the compositor actually sends instead of a screenshot. He says even a 3D mini-game on a website played fine.</p>
+<p class="why"><strong>Why it matters:</strong> A browser in a terminal is a good agent tool; if headless mode renders real frames, that is more than a text scraper.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/charlielamb/status/2125262211165917391">Redesigning Autumn in 3 days</a></h3>
+<p class="meta"><span class="who">Charlie Lamb (@charlielamb)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post</span></p>
+<p>Charlie Lamb wrote a blog on how he redesigned Autumn in 3 days (useautumn.com/blog/redesigning-autumn-in-3-days).</p>
+<p class="why"><strong>Why it matters:</strong> A time-boxed redesign case study. Read for process, since it's the sort of sprint an agent can now compress.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/raunofreiberg/status/2125641835003654572">gobacktobasics: a design pledge</a></h3>
+<p class="meta"><span class="who">rauno (@raunofreiberg)</span><span class="sep" aria-hidden="true">·</span><span class="type">manifesto</span></p>
+<p>rauno posts a pledge at gobacktobasics.com: "I will not overwhelm your attention. I will not design without thought. I will not use progressive blur. I will not cause layout shift. I will not make glass liquid." The list continues past what the bookmark shows.</p>
+<p class="why"><strong>Why it matters:</strong> A style manifesto against 2026 UI habits. Layout shift and not testing mobile are crimes worth printing.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/diegohaz/status/2126399656791822658">Pill buttons styled wrong, with a bit of pi</a></h3>
+<p class="meta"><span class="who">Haz (@diegohaz)</span><span class="sep" aria-hidden="true">·</span><span class="type">tutorial</span></p>
+<p>The post says "You (and Claude) have been styling pill buttons wrong all along." Round ends "steal space from the text and push the icon off-center," and the linked CSS fixes both "with a bit of π."</p>
+<p class="why"><strong>Why it matters:</strong> A small CSS detail that makes agent-generated UI look off. Good to know for your own components.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/kitlangton/status/2126403774956933139">Kit Langton open-sources effect.institute</a></h3>
+<p class="meta"><span class="who">Kit Langton (@kitlangton)</span><span class="sep" aria-hidden="true">·</span><span class="type">open source</span></p>
+<p>Kit Langton: "sorry this took so long"; effect.institute is open source and has "a bunch of tooling/skills for recording/editing audio + sync'd code animations." You can fork it and create lessons.</p>
+<p class="why"><strong>Why it matters:</strong> Tooling for narrated, code-synced lessons. Useful if you ever record a Kiro walkthrough.</p>
+</article></div></section>
+<section class="section" aria-labelledby="reading-learning-and-life"><h2 class="section-label" id="reading-learning-and-life">Reading, learning and life</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/natolambert/status/2124152882077614290">Nathan Lambert's Cornell post-training talk</a></h3>
+<p class="meta"><span class="who">Nathan Lambert (@natolambert)</span><span class="sep" aria-hidden="true">·</span><span class="type">slides</span></p>
+<p>Nathan Lambert links his 2026 Cornell post-training talk slides (natolambert.com/slides/2026/cornell-post-training). The post is just "Here:" and the link.</p>
+<p class="why"><strong>Why it matters:</strong> A single-deck course on how models get tuned after pretraining. Good background if you want to reason about why harness behavior differs across models.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/hellbaked/status/2124165091641684303">"My favourite piece of advice"</a></h3>
+<p class="meta"><span class="who">Zak Atlas (@hellbaked)</span><span class="sep" aria-hidden="true">·</span><span class="type">image post</span></p>
+<p>Zak Atlas: "My favourite piece of advice," with an image. The advice itself is in the image and not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Unreadable from here; open it on X.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/CrowdReply_io/status/2124253365165326674">Ramp on getting AI to recommend it 370 times</a></h3>
+<p class="meta"><span class="who">CrowdReply (@CrowdReply_io)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>CrowdReply: "Ramp, a $60B company, on how they got AI to recommend it 370 times." The post is a link, from an account that sells reply services under the name CrowdReply.</p>
+<p class="why"><strong>Why it matters:</strong> Generative-engine optimization, from a vendor of it. I would read it as a sales page.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/sillybillisan/status/2124490139883946373">Didion's "Goodbye to All That"</a></h3>
+<p class="meta"><span class="who">Sanjam (@sillybillisan)</span><span class="sep" aria-hidden="true">·</span><span class="type">reading rec</span></p>
+<p>Sanjam recommends Joan Didion's "Goodbye to All That" to anyone in their mid-20s who thinks they are running out of time, and links a PDF.</p>
+<p class="why"><strong>Why it matters:</strong> Not an engineering item. It is a short essay and it is one of the few in this issue that will still be worth reading in ten years.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/injaneity/status/2124685667821297704">Jane Street's Socratic tutor skill</a></h3>
+<p class="meta"><span class="who">Zane Chee (@injaneity)</span><span class="sep" aria-hidden="true">·</span><span class="type">skill</span></p>
+<p>Zane Chee calls neon plus Jane Street's socratic tutor "an unpatched method for learning in a way that doesn't feel like talking to a slop machine," linking github.com/janestreet/agent_skills (socratic-tutor).</p>
+<p class="why"><strong>Why it matters:</strong> A tutor that asks instead of tells. Useful for learning a new codebase or a language, and the repo is readable in a few minutes.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/KrishnaBuildsAI/status/2124842699882901510">Interview prep advice for top tech companies</a></h3>
+<p class="meta"><span class="who">KRISHNA (@KrishnaBuildsAI)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>KRISHNA posts "if you are aiming to land a job at a top tech company this might be the interview preparation advice you need today," with a link or image.</p>
+<p class="why"><strong>Why it matters:</strong> Standard prep bait. Given you are looking at outside postings, skim it for the format only.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/arram/status/2124942518500618723">"A super intelligent answer"</a></h3>
+<p class="meta"><span class="who">Arram (@arram)</span><span class="sep" aria-hidden="true">·</span><span class="type">image post</span></p>
+<p>Arram: "Holy shit this actually might be a super intelligent answer," with an image. The answer is not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Can't be summarized; the hype is the post.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Substack/status/2124944325276848580">Substack on starting a new job</a></h3>
+<p class="meta"><span class="who">Substack (@Substack)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>Substack: "How to hit the ground running at a new job," with a link.</p>
+<p class="why"><strong>Why it matters:</strong> Filed for the job search. A first-90-days piece is useful only if the advice is specific, which I have not checked.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jawestenberg/status/2124973478927642760">Physics, friendships and business</a></h3>
+<p class="meta"><span class="who">JA Westenberg (@jawestenberg)</span><span class="sep" aria-hidden="true">·</span><span class="type">essay link</span></p>
+<p>JA Westenberg: "Most people look back after 5 years and wonder why their friendships, fitness, or businesses fell apart. It's not because they failed. It's because they ignored physics."</p>
+<p class="why"><strong>Why it matters:</strong> Entropy as self-help. Short and probably right; skip if you already maintain things.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Julian/status/2125367924085207186">Julian Shapiro's angel investing handbook</a></h3>
+<p class="meta"><span class="who">Julian Shapiro (@Julian)</span><span class="sep" aria-hidden="true">·</span><span class="type">guide</span></p>
+<p>Julian Shapiro: "Behold, my first new handbook I've written in three years! How to angel invest into startups," at julian.com/guide/angel.</p>
+<p class="why"><strong>Why it matters:</strong> Off-topic for your stack, but his handbooks are well edited.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Cozyreads_/status/2125409795968782624">The truth you can accept without running away</a></h3>
+<p class="meta"><span class="who">Cozyreads (@Cozyreads_)</span><span class="sep" aria-hidden="true">·</span><span class="type">quote</span></p>
+<p>Cozyreads: "The degree to which a person can grow is directly proportional to the amount of truth he can accept about himself without running away." The post gives no attribution.</p>
+<p class="why"><strong>Why it matters:</strong> Good line for code review culture too.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thaAdamLittle/status/2125605663036280924">Sales comp at Sierra, Harvey, Rillet</a></h3>
+<p class="meta"><span class="who">Adam @ RepVue (@thaAdamLittle)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Adam @ RepVue says he would take a role at Sierra (base $160K, OTE $320K, top earning potential $1.5M) or Harvey (base $170K, OTE $340K, top $1.2M), with about 70% of the team hitting quota, and calls Rillet at $40k ACV promising.</p>
+<p class="why"><strong>Why it matters:</strong> Sales roles, not engineering. Included for comp-structure context in your job look.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/tunahorse21/status/2125643025787544048">An ACM paper, bare link</a></h3>
+<p class="meta"><span class="who">tuna🍣 (@tunahorse21)</span><span class="sep" aria-hidden="true">·</span><span class="type">paper link</span></p>
+<p>tuna posts a bare link to dl.acm.org/doi/pdf/10.1145/361598.361623, with no text. The paper title is not in the bookmark data and I did not open the PDF.</p>
+<p class="why"><strong>Why it matters:</strong> Unidentified paper; open the PDF on X if curious.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/little_gradient/status/2125688788089491750">A prediction-markets firm hiring a dev</a></h3>
+<p class="meta"><span class="who">lil gradient (@little_gradient)</span><span class="sep" aria-hidden="true">·</span><span class="type">job post</span></p>
+<p>lil gradient is hiring a dev for a "small and successful prediction markets trading firm" with founders from tradfi and crypto HFT. They promise compensation "on par with s-tier trading firms and frontier ai labs" and the role is remote.</p>
+<p class="why"><strong>Why it matters:</strong> A job post, and one for your list. Not a fit signal; it says nothing about stack or location.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/johnennis/status/2125718334326837299">A husband tip</a></h3>
+<p class="meta"><span class="who">John Ennis (@johnennis)</span><span class="sep" aria-hidden="true">·</span><span class="type">joke</span></p>
+<p>John Ennis shares a tip for husbands: if your wife asks a question where honesty is awkward, say "they don't teach us how to answer such questions in husband school," then tell the truth after the laughter.</p>
+<p class="why"><strong>Why it matters:</strong> Included because you bookmarked it. I take no responsibility for the outcome.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2125980720044913082">An explainer site for LSM trees</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">site</span></p>
+<p>Dillon Mulroy: "built a simple explainer site for how lsm trees work," at lsmtrees.fyi.</p>
+<p class="why"><strong>Why it matters:</strong> LSM trees underlie RocksDB and most write-heavy stores. A site is a decent way to learn them in 15 minutes.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/xjli1972/status/2126075622762180626">An X article, no text</a></h3>
+<p class="meta"><span class="who">Ben Xiaojun Li (@xjli1972)</span><span class="sep" aria-hidden="true">·</span><span class="type">article link</span></p>
+<p>Ben Xiaojun Li posts only a link to an X article. The title and body are not in the bookmark data.</p>
+<p class="why"><strong>Why it matters:</strong> Nothing to summarize without opening it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ayesha_fatiima/status/2126188970342285462">Anthropic interviews decoded</a></h3>
+<p class="meta"><span class="who">ayesha (@ayesha_fatiima)</span><span class="sep" aria-hidden="true">·</span><span class="type">image thread</span></p>
+<p>ayesha: "Anthropic interviews decoded," with four images. The content is in the images.</p>
+<p class="why"><strong>Why it matters:</strong> Interview prep for a company you might apply to. Open on X for the images.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DanHollick/status/2126247678971437136">"If the rumours are true"</a></h3>
+<p class="meta"><span class="who">Dan Hollick (@DanHollick)</span><span class="sep" aria-hidden="true">·</span><span class="type">article link</span></p>
+<p>Dan Hollick: "If the rumours are true, the next few weeks are going to be interesting," linking an X article. The rumour is not named in the bookmark.</p>
+<p class="why"><strong>Why it matters:</strong> Unknowable from the data. Skip unless you read the article.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ariG23498/status/2126307331164320088">A collection of must-read Hugging Face blog posts</a></h3>
+<p class="meta"><span class="who">Aritra 🤗 (@ariG23498)</span><span class="sep" aria-hidden="true">·</span><span class="type">reading list</span></p>
+<p>Aritra: "Goes straight to my collection of must read HF blog posts," with a link to a Hugging Face collection and a quoted post from lvwerra.</p>
+<p class="why"><strong>Why it matters:</strong> A curated shelf of HF posts. Worth bookmarking if you want model-training explainers in one place.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/BlackLabelAdvsr/status/2126335477267525879">Hills to die on after 20 years in the gym</a></h3>
+<p class="meta"><span class="who">Jon Elder (@BlackLabelAdvsr)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Jon Elder lists "hills I'll die on after 20 years in the gym," including "caloric deficit works every dang time for fat loss" and "the sauna won't do much to burn fat but it has countless blessings for your brain." The list also says squats are overrated and running does more harm than good.</p>
+<p class="why"><strong>Why it matters:</strong> Strong opinions with no sources in the post. Take the sauna line, check the rest.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DanielLockyer/status/2126387507273285882">"read" and highagency.com</a></h3>
+<p class="meta"><span class="who">Daniel Lockyer (@DanielLockyer)</span><span class="sep" aria-hidden="true">·</span><span class="type">link</span></p>
+<p>Daniel Lockyer posts "read" with a link to highagency.com and a quoted post from Tony Chang. No other text.</p>
+<p class="why"><strong>Why it matters:</strong> No description. Open the link if you want to know what he means.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/_katetolo/status/2126390534474535243">A skin-age routine, 21 at age 30</a></h3>
+<p class="meta"><span class="who">Kate Tolo (@_katetolo)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Kate Tolo says she "reversed my skin age by 9 years" (skin age 21 at age 30) and lists a long routine: microdosed accutane, hyaluronic acid, vitamin C, omega-3, copper and vitamin D supplements, BHA, niacinamide, azelaic acid, tretinoin, red light, microneedling, IPL and several lasers.</p>
+<p class="why"><strong>Why it matters:</strong> A self-reported routine with prescriptions in it. Ask a dermatologist, not a feed.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/burkov/status/2126414082760712475">Nielsen's deep learning book, mirrored under Creative Commons</a></h3>
+<p class="meta"><span class="who">BURKOV (@burkov)</span><span class="sep" aria-hidden="true">·</span><span class="type">site</span></p>
+<p>BURKOV: the new website for the book includes PDF, ePUB and HTML versions and the full LaTeX source. He says the Creative Commons license lets anyone host a copy, "so that the book never disappears." The site is nielsensdeeplearningbook.com.</p>
+<p class="why"><strong>Why it matters:</strong> A free, classic intro, preserved. Open the HTML version if you want the shortest path back to first principles.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/badlogicgames/status/2126472343598092571">Michael Nielsen on "which future"</a></h3>
+<p class="meta"><span class="who">Mario Zechner (@badlogicgames)</span><span class="sep" aria-hidden="true">·</span><span class="type">essay</span></p>
+<p>Mario Zechner recommends reading Michael Nielsen's essay at michaelnotebook.com/whichfuture in full, noting it is where he first saw the phrase "external alignment."</p>
+<p class="why"><strong>Why it matters:</strong> Endorsed by someone who builds a harness for a living, who says to read it in full. Plan a Sunday for it.</p>
+</article></div></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/RLanceMartin/status/2125627070084796562">Pick of the week</a>.</strong> Lance Martin on migrating the Claude Messages API from Python to Rust. The method is the point: use production as the oracle, run verification loops, and let agents fix diffs until the new code matches observable behavior. The post reports about 70% less CPU per request and about 20% lower median time to first token. If you are building a coding agent, read it for the verifier design.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 109 bookmarks saved Nov 20–28 · <a href="../">All issues</a> · <a href="2026-11-21.html">Previous issue: Nov 21, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>
