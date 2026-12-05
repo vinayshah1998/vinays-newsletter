@@ -51,6 +51,13 @@
       "coverage": "Nov 20–28",
       "dek": "One hundred nine bookmarks: Anthropic ports its API to Rust by letting production grade the homework, TLA+ specs get wired to live traces, Kiro gets a sandbox, and the code-mode runtimes keep multiplying.",
       "bookmarks": 109
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Bookmark Digest, Dec 5, 2026: The Log Is the Memory",
+      "coverage": "Nov 28–Dec 4",
+      "dek": "Forty-one bookmarks: an agent that just runs SQL over its own event log tops the memory benchmarks, TanStack ships oracles for agent-written code, Amp gets an HTTP API, and the terminal turns into an agent host.",
+      "bookmarks": 41
     }
   ]
 }

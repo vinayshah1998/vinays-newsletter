@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Forty-one bookmarks: an agent that just runs SQL over its own event log tops the memory benchmarks, TanStack ships oracles for agent-written code, Amp gets an HTTP API, and the terminal turns into an agent host.">
+<title>Bookmark Digest, Dec 5, 2026: The Log Is the Memory</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.also-saved{margin-top:44px}.also-saved .section-label{margin-bottom:16px}.also-list{list-style:none;margin:0;padding:0;max-width:78ch;border-top:1px solid var(--rule)}.also-list li{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font:16px/1.45 var(--sans)}.also-list a{color:var(--ink);font:400 18px/1.35 var(--serif);background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}.also-list a:hover,.also-list a:focus-visible{color:var(--claret);background-size:100% 1px}.also-list .by{color:var(--muted);font:14px/1.4 var(--sans)}.also-list .by::before{content:'\00a0\00a0'}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Dec 5, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Dec 5, 2026</p>
+<h1>The Log Is the Memory</h1>
+<p class="standfirst">Last month's issue was about agents dreaming between sessions. This week Hatchery says don't bother: keep the raw log, let the model query it, and the memory system mostly gets out of the way. Verification stuck around from last week too, with TanStack Oracles and a TLA+ trace checker called Spock.<br>Then there's terminals. Rex, herdr and clove all assume your next shell session is an agent's. Also, Warren Buffett had a big week in your bookmarks (four posts), filed under Also saved with the rest of the life advice.</p>
+<p class="dateline"><em>Nov 28–Dec 4, 2026 (PT) · 41 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="agents-memory-verification-and-the-harness"><h2 class="section-label" id="agents-memory-verification-and-the-harness">Agents: memory, verification and the harness</h2>
+<article class="story lead"><h3><a href="https://x.com/arjunkmrm/status/2128150195246661867">The bitter lesson for agent memory</a></h3>
+<p class="meta"><span class="who">june (@arjunkmrm)</span><span class="sep" aria-hidden="true">·</span><span class="type">essay + benchmarks</span></p>
+<p>Arjun Kumar (Hatchery) reports that an agent running SQL queries and search over its own event log "beats or matches specialised memory systems in all major memory benchmarks and scales with model intelligence." He also found that dreaming adds no meaningful gains over raw logs as models get more capable, and proposes memory as a hierarchy of derived views over an immutable event log. <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Essay</a>.</p>
+<p class="why"><strong>Why it matters:</strong> If you're deciding how much memory machinery your coding agent needs, this argues for less: keep the event log intact and put the effort into how the agent searches it.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/tan_stack/status/2128576101886918883">TanStack Oracles</a></h3>
+<p class="meta"><span class="who">TANSTACK (@tan_stack)</span><span class="sep" aria-hidden="true">·</span><span class="type">framework (early preview)</span></p>
+<p>Kyle Mathews' <a href="https://tanstack.com/blog/introducing-tanstack-oracles">launch post</a> describes a framework for defining how software should behave and testing real implementations against it. It came out of getting TanStack DB to 1.0 RC1. He says he's tested it on more than 100 repositories, including many of the most-downloaded npm packages, "and it found bugs in every one." You start by pasting a single prompt into your agent.</p>
+<p class="why"><strong>Why it matters:</strong> Its pitch is that "verification is becoming the bottleneck" now that implementation is cheap. That's the exact problem a coding-agent product has to answer, and a one-prompt trial is cheap to run on a Kiro repo.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/leostera/status/2128266682112065743">Spock, by way of a TLA+ primer</a></h3>
+<p class="meta"><span class="who">Leo (@leostera)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Leo (@leostera) walks through TLA+ before introducing Spock: Init and Next predicates, TLC's bounded model checking (with drop-in replacements like @mattzcarey's everystate), and what you need for unbounded proofs, building up to checking running-system traces against a spec.</p>
+<p class="why"><strong>Why it matters:</strong> A sequel to last week's trace-checking pick. If formal specs are going to keep agent changes honest, this is the plain-language on-ramp.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2128595523787431957">lauren's prompt: turn your AGENTS.md into tests</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt</span></p>
+<p>lauren (@poteto) posts a long prompt that audits every agent-facing doc, rule and skill in a repo. Each claim gets sorted into restates code (delete), mechanically enforceable (convert into a lint, type or test, then delete the prose) or irreducible judgment. Then a blinded ablation eval with a pre-registered prune rule decides which remaining text earns its context window.</p>
+<p class="why"><strong>Why it matters:</strong> Your bots run on skills and markdown instructions. This is a method for finding out which of those words actually change behavior, instead of guessing.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/beyang/status/2128231067740168527">Amp gets an HTTP API for orbs</a></h3>
+<p class="meta"><span class="who">Beyang (@beyang)</span><span class="sep" aria-hidden="true">·</span><span class="type">product announcement</span></p>
+<p>Beyang: Amp now has an HTTP API to create and drive orbs, so you can spawn Amp threads from Slack bots, CI, PRs or personal apps. He calls it one of their most common requests.</p>
+<p class="why"><strong>Why it matters:</strong> Your Engineer bot already hands coding to Puck. An HTTP API is the cleaner pipe for that, and it's something to watch as a competitor feature.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/CompleteSkeptic/status/2127841119467921440">SideQuestions: optimize by asking more</a></h3>
+<p class="meta"><span class="who">Diogo Almeida (@CompleteSkeptic)</span><span class="sep" aria-hidden="true">·</span><span class="type">quote post</span></p>
+<p>Diogo Almeida highlights Drew Breunig's SideQuestions, a DSPy optimizer for decision models that, per Breunig, raised Jev's accuracy by an average of 26 across benchmarks for about 6 ms of latency and $0.02 per 1k calls. Almeida likes the automatic decomposition and the use of parallel questions, "which people majorly underutilize."</p>
+<p class="why"><strong>Why it matters:</strong> Parallel clarifying questions are a cheap accuracy lever that agent harnesses rarely use.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2126754224843473374">Prompts should feel a little delusional</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">post</span></p>
+<p>lauren's list: "make this 100x faster," "delete half the codebase without breaking anything," "turn every bug we've ever fixed into a property test," "find all implicit invariants, formally prove them or find counterexamples."</p>
+<p class="why"><strong>Why it matters:</strong> A good gut check on whether you're under-asking your agents. The property-test one pairs well with Oracles above.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/rad9800/status/2127621269348827290">Jane Street's Socratic tutor skill</a></h3>
+<p class="meta"><span class="who">Rad (@rad9800)</span><span class="sep" aria-hidden="true">·</span><span class="type">agent skill</span></p>
+<p>Rad says nothing brought him more joy this year than sitting down with Jane Street's <a href="https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md">socratic-tutor skill</a> and Opus 5.5. The skill teaches "primarily by asking questions," with diagnostic placement, a 0–5 skill map, spaced review and a final assessment, and it refuses to start on one-off "explain X" questions.</p>
+<p class="why"><strong>Why it matters:</strong> A well-made skill worth reading for how it's built, the intent guard especially. It's also a good way to finally learn whatever's next in the queue (TLA+, say).</p>
+</article></div></section>
+<section class="section" aria-labelledby="terminals-worktrees-and-faster-ci"><h2 class="section-label" id="terminals-worktrees-and-faster-ci">Terminals, worktrees and faster CI</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/championswimmer/status/2126748226384728219">clove: worktrees in a second</a></h3>
+<p class="meta"><span class="who">Arnav Gupta (@championswimmer)</span><span class="sep" aria-hidden="true">·</span><span class="type">dev tool</span></p>
+<p>Arnav Gupta switched from worktrunk to his coworker Pierre's <a href="https://clove.fast">clove</a>, copy-on-write git worktrees that come with dependencies and the dev shell already in place. The site's demo shows a new worktree ready in 1.0s and 6 MB versus 72s and 3.1 GB for worktree-plus-setup, and it has hooks for opencode and pi.</p>
+<p class="why"><strong>Why it matters:</strong> One worktree per agent is the standard way to run parallel agents, and setup time is the tax. Mac-first, so it fits your setup.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitchellh/status/2128550370628845705">Mitchell Hashimoto on the Rex page</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">web design</span></p>
+<p>Mitchell points at the <a href="https://www.superlogical.com/rex">Rex page</a> as original, tasteful web design with easter eggs (cmd-drag the blocks, drag the pucks). Rex is pitched as "the magical, modern terminal": sessions live on a Rex Server so they survive disconnects, with native Tailscale and SSH.</p>
+<p class="why"><strong>Why it matters:</strong> A terminal that treats remote machines like localhost and keeps sessions alive is basically your hero-box workflow, productized.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/cancelik/status/2128275626553393447">herdr core stops drawing</a></h3>
+<p class="meta"><span class="who">Can. (@cancelik)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Can (@cancelik), replying to Mitchell's post on Rex's architecture, says herdr core works almost the same way: it holds terminals and passes output to clients that draw it themselves, so you can restart the core and "your terminals and agents are still running." His bet: "terminals are next. they'll be for agents more than for us."</p>
+<p class="why"><strong>Why it matters:</strong> Two teams landing on the same design in the same week is a signal. Agent sessions that survive restarts are table stakes for long-running coding agents.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/atomkirk/status/2128840084090982576">The Rex video that sold Adam Kirk</a></h3>
+<p class="meta"><span class="who">Adam Kirk (@atomkirk)</span><span class="sep" aria-hidden="true">·</span><span class="type">video</span></p>
+<p>Adam Kirk tells Mitchell that the Ghostty and Rex pages focus too much on the tech, and that a <a href="https://youtu.be/rF50NzSIpik">video</a> walking through concrete scenarios "sold me SO HARD."</p>
+<p class="why"><strong>Why it matters:</strong> A product-marketing lesson for any dev tool, Kiro included: show the workflow, not the architecture.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DanielLockyer/status/2128085519448117722">setup-eatmydata for GitHub Actions</a></h3>
+<p class="meta"><span class="who">Daniel Lockyer (@DanielLockyer)</span><span class="sep" aria-hidden="true">·</span><span class="type">GitHub Action</span></p>
+<p>Daniel Lockyer's <a href="https://github.com/lockyer-labs/setup-eatmydata">action</a> makes fsync() a no-op for the rest of the job, since CI runners get thrown away anyway. He reports SQLite inserts 7x faster, MySQL 3x and Postgres migrations 2x.</p>
+<p class="why"><strong>Why it matters:</strong> One line in a workflow file. kiro-orbits runs on GitHub Actions, so it's worth a test if its tests touch a database.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/flybayer/status/2127431334263984488">Ravion's last-day CI minutes offer</a></h3>
+<p class="meta"><span class="who">Brandon  Ravion (@flybayer)</span><span class="sep" aria-hidden="true">·</span><span class="type">launch promo</span></p>
+<p>Brandon Bayer's last call for 100,000 free CI minutes on Ravion's GitHub Actions runners, which run in your own AWS account in Firecracker VMs (you pay the AWS compute). The original announcement claims 90% cheaper and 2.5x faster than GitHub's runners.</p>
+<p class="why"><strong>Why it matters:</strong> You have your own AWS account and a repo on Actions. The promo ended Nov 30, but the bring-your-own-cloud runners are still the thing to look at. The speed numbers are the vendor's own.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/colinhacks/status/2128523371189338436">Variadic's first projects</a></h3>
+<p class="meta"><span class="who">colinhacks (@colinhacks)</span><span class="sep" aria-hidden="true">·</span><span class="type">announcement</span></p>
+<p>colinhacks lists Variadic's starting lineup: Pullfrog (open-source, bring-your-own-key CodeRabbit), Nub ("the Node.js supertool") and Reylo (type inference from .sql).</p>
+<p class="why"><strong>Why it matters:</strong> An open-source BYOK code reviewer is directly in the coding-agent neighborhood.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Nullmothsystems/status/2126752441102369164">DAISY runs Windows games as Mac apps</a></h3>
+<p class="meta"><span class="who">Nullmoth (@Nullmothsystems)</span><span class="sep" aria-hidden="true">·</span><span class="type">Mac app</span></p>
+<p>Nullmoth released DAISY, a free Mac app: drop in a Windows game folder, zip or installer, and it "rewrites the game's code ahead of time into a 64-bit Mac app" that installs in Applications with its own icon.</p>
+<p class="why"><strong>Why it matters:</strong> Ahead-of-time binary translation as a drag-and-drop app is catnip for a Mac tinkerer. The post doesn't name compatible games or link details, so test before you get excited.</p>
+</article></div></section>
+<section class="section" aria-labelledby="craft-taste-and-the-business-behind-it"><h2 class="section-label" id="craft-taste-and-the-business-behind-it">Craft, taste and the business behind it</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/emilkowalski/status/2127373850170020019">Emil Kowalski's skill workflows</a></h3>
+<p class="meta"><span class="who">Emil Kowalski (@emilkowalski)</span><span class="sep" aria-hidden="true">·</span><span class="type">agent skills</span></p>
+<p>Emil chained his UI skills into workflows: Build Something New, Fix an Existing App and Build for Mobile. The <a href="https://aiforui.dev/build-something-new">Build Something New</a> page runs five skills in order: prototype a few versions, animate the chosen one, break it with bad data, review the animations, then capture taste.</p>
+<p class="why"><strong>Why it matters:</strong> Skills composed into a pipeline is a pattern your own bot fleet could borrow, and it's well documented.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/1kartikkabadi1/status/2126699052217843994">Why your UI feels cheap</a></h3>
+<p class="meta"><span class="who">Kartik (@1kartikkabadi1)</span><span class="sep" aria-hidden="true">·</span><span class="type">image thread</span></p>
+<p>Kartik shares Emil Kowalski's (ex-Linear) notes on why UI feels cheap, posted as images.</p>
+<p class="why"><strong>Why it matters:</strong> The text lives in the images, so open it on X. It pairs with Emil's workflows above.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2128224903812006072">Learn new words</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">post</span></p>
+<p>lauren: "you can only ask for what you can imagine," followed by a vocabulary list running from coyote time, hitstop and optimistic UI to liveness, deadlock freedom, linearizability and "vacuously true."</p>
+<p class="why"><strong>Why it matters:</strong> Naming the thing is half the prompt. Half this list is game feel and half is distributed systems, which is roughly your week.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/nlevin/status/2128206107005108277">Shopify's hand-built browser skate game</a></h3>
+<p class="meta"><span class="who">Noah Levin (@nlevin)</span><span class="sep" aria-hidden="true">·</span><span class="type">quote post</span></p>
+<p>Noah Levin praises a thread from @pushmatrix on a Shopify skate game that runs in the browser at 4K 120fps in under 20MB, three months of work with hand-made 3D assets.</p>
+<p class="why"><strong>Why it matters:</strong> Levin's point is the antidote: careful process over one-shot demos. The tech breakdown is in the quoted thread.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jacob_posel/status/2127470258923712881">A 3.4B LoRA trained to tweet like a human</a></h3>
+<p class="meta"><span class="who">Jacob Posel (@jacob_posel)</span><span class="sep" aria-hidden="true">·</span><span class="type">model + dataset</span></p>
+<p>Jacob Posel trained a 3.4B Inkling-2-Mini LoRA on Tinker "for $0," on 619 human tweets from 64 accounts, graded by a three-model local AI detector (92.6% AUC). He says it beat Opus 5.5 10/10 on sounding human. <a href="https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5">Model</a>, <a href="https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5/blob/main/METHODOLOGY.md">methodology</a>.</p>
+<p class="why"><strong>Why it matters:</strong> A small, cheap fine-tune that beats a frontier model on a narrow style task, with a reproducible eval setup. Take the 10/10 with the sample size in mind.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dillon_mulroy/status/2127773432003842457">Dane Knecht, Cloudflare's CTO</a></h3>
+<p class="meta"><span class="who">Dillon Mulroy (@dillon_mulroy)</span><span class="sep" aria-hidden="true">·</span><span class="type">profile</span></p>
+<p>Dillon Mulroy calls First Round's <a href="https://review.firstround.com/dane-knecht-cloudflare/">profile</a> mandatory reading. Knecht joined as Cloudflare's first PM 15 years ago, ran the Austin-based Emerging Tech and Incubation lab and is now CTO. Matthew Prince calls him "the person I've tried to fire the most."</p>
+<p class="why"><strong>Why it matters:</strong> A long look at incubating products inside a big company, which is your day job.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/shallowdives1/status/2128171418231689387">Why Anthropic's margins look better than OpenAI's</a></h3>
+<p class="meta"><span class="who">shallowdives (@shallowdives1)</span><span class="sep" aria-hidden="true">·</span><span class="type">analysis thread</span></p>
+<p>shallowdives argues the gap comes from deal structure. In their read, Google and Amazon invested in Anthropic for cloud commitments, locking in 2024–25 compute costs while Anthropic charges today's token prices. OpenAI instead took spot prices in exchange for equity and was tied to the NVIDIA and Microsoft ecosystem.</p>
+<p class="why"><strong>Why it matters:</strong> Useful context on AWS's side of the Anthropic relationship. It's one poster's analysis, not reported numbers.</p>
+</article></div></section>
+<section class="section also-saved" aria-labelledby="also-saved"><h2 class="section-label" id="also-saved">Also saved</h2>
+<ul class="also-list"><li><a href="https://x.com/BookNoteApp/status/2126669943257407532">Lessons on how to do great work</a><span class="by">BookNote (@BookNoteApp) · image thread</span></li><li><a href="https://x.com/phalgooon/status/2126700367438283189">"Travel is no cure for the mind"</a><span class="by">Phalgun (@phalgooon) · essay link</span></li><li><a href="https://x.com/4llanke/status/2126701933431861359">An Atomic Habits line on craving the process</a><span class="by">Allano (@4llanke) · quote</span></li><li><a href="https://x.com/FEARGODMINDSET/status/2126707697148178481">Van Gogh on believing in yourself</a><span class="by">FEAR GOD (@FEARGODMINDSET) · image</span></li><li><a href="https://x.com/CDTEliot/status/2127142051816915360">Three documentaries: We Are as Gods, General Magic, The Pixar Story</a><span class="by">Eliot (@CDTEliot) · recommendation</span></li><li><a href="https://x.com/dylayed/status/2127241887799296491">Gemini plus the Socratic tutor skill</a><span class="by">Daniel Lee (@dylayed) · quote post</span></li><li><a href="https://x.com/JakaBavdek/status/2127398858665955718">highagency.com, read once in your life</a><span class="by">Jaka Bavdek (@JakaBavdek) · essay link</span></li><li><a href="https://x.com/spreadjam/status/2127504549909078019">OpenAEO, a skill for getting recommended by AI</a><span class="by">jam (@spreadjam) · agent skill</span></li><li><a href="https://x.com/poteto/status/2127525487660683349">High Output Management for managing agents</a><span class="by">lauren (@poteto) · quote post</span></li><li><a href="https://x.com/ishanxtwt/status/2127682869187502207">A system design cheat sheet</a><span class="by">Ishan (@ishanxtwt) · images</span></li><li><a href="https://x.com/AJA_Cortes/status/2127769436186976637">A heart-health panel and scans to ask about</a><span class="by">AJAC (@AJA_Cortes) · health thread</span></li><li><a href="https://x.com/jaynitx/status/2127906810376122427">Warren Buffett's final letter</a><span class="by">Jaynit (@jaynitx) · image</span></li><li><a href="https://x.com/bchesky/status/2127956794337366041">Brian Chesky's 2014 lunch email about Warren Buffett</a><span class="by">Brian Chesky (@bchesky) · long post</span></li><li><a href="https://x.com/YourPrimePath/status/2127984472884969840">Buffett: the only thing holding you back is you</a><span class="by">Your Best Version (@YourPrimePath) · image</span></li><li><a href="https://x.com/signulll/status/2127994454191571167">Buffett's ovarian lottery marble jar</a><span class="by">signüll (@signulll) · quote</span></li><li><a href="https://x.com/rishabhkio/status/2128014626591756499">A Sam Altman essay on making decisions</a><span class="by">Rishabh Karnawat (@rishabhkio) · images</span></li><li><a href="https://x.com/BookNoteApp/status/2128119492949762411">Systems thinking, explained</a><span class="by">BookNote (@BookNoteApp) · image thread</span></li><li><a href="https://x.com/PauloNoggy/status/2128782264414724337">Career moves that look a little insane</a><span class="by">paulo the finance guy (@PauloNoggy) · quote post</span></li></ul></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/arjunkmrm/status/2128150195246661867">Pick of the week</a>.</strong> Arjun Kumar's "The bitter lesson for agent memory." The claim is simple: an agent running SQL over its own immutable event log matches or beats purpose-built memory systems on the major benchmarks, and gets better as models do. If true, the memory layer of a coding agent should be a log plus good query tools, not a compression pipeline that throws away what you'll need later. Read it before building any more memory machinery.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 41 bookmarks saved Nov 28–Dec 4 · <a href="../">All issues</a> · <a href="2026-11-28.html">Previous issue: Nov 28, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>
