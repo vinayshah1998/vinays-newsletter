@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Seventy-eight bookmarks: Microsoft and Anthropic both say frontier models want less harness, Anthropic merges 7× more PRs while its revert rate drops by two thirds, terminals learn to talk MCP, and Cohere&#x27;s new speech model gets two Mac ports in a week.">
+<title>Bookmark Digest, Dec 12, 2026: The Harness That Decides Least</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.also-saved{margin-top:44px}.also-saved .section-label{margin-bottom:16px}.also-list{list-style:none;margin:0;padding:0;max-width:78ch;border-top:1px solid var(--rule)}.also-list li{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font:16px/1.45 var(--sans)}.also-list a{color:var(--ink);font:400 18px/1.35 var(--serif);background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}.also-list a:hover,.also-list a:focus-visible{color:var(--claret);background-size:100% 1px}.also-list .by{color:var(--muted);font:14px/1.4 var(--sans)}.also-list .by::before{content:'\00a0\00a0'}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Dec 12, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Dec 12, 2026</p>
+<h1>The Harness That Decides Least</h1>
+<p class="standfirst">The theme picked itself this week. A Microsoft paper, an Anthropic blog post and a cost benchmark all point the same way: the harness that prescribes the least gets the most out of a frontier model. Meanwhile Anthropic's own agents, left in groups, invented bureaucracy.<br>Then the cleanup crew: verification tools that run without inference, a review pipeline that merged 7× more with fewer reverts, and terminals built for agents. Plus a cent-per-song guitar tab tool, because it's Saturday.</p>
+<p class="dateline"><em>Dec 4–11, 2026 (PT) · 78 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="agents-the-harness-should-decide-less"><h2 class="section-label" id="agents-the-harness-should-decide-less">Agents: the harness should decide less</h2>
+<article class="story lead"><h3><a href="https://x.com/badlogicgames/status/2129298900251263188">Freehand: the bitter lesson comes to agent harnesses</a></h3>
+<p class="meta"><span class="who">Mario Zechner (@badlogicgames)</span><span class="sep" aria-hidden="true">·</span><span class="type">paper (Microsoft Research)</span></p>
+<p>Mario Zechner flags a Microsoft paper that strips a harness down to a ~200-word prompt, one bash interface where the model sets its own timeouts, and a conversation history the model can edit itself. The <a href="https://microsoft.github.io/FreeHand/">project page</a> reports it beats Codex, Claude Code and Gemini CLI's own harnesses in all 11 settings, by 5.1 points on average at 45% lower cost, while first-party harnesses win again with lower-tier models. Mario's note: "lots of caveats."</p>
+<p class="why"><strong>Why it matters:</strong> This is a direct question for a coding-agent product: every workflow rule and fixed compaction threshold you ship may be costing frontier-model users points. Worth checking which presets only exist for weaker models.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2130377920824877172">Unhobbling agent harnesses</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering blog + skill</span></p>
+<p>Anthropic's Lance Martin lists harness anti-patterns that hold back newer Claude models: verification rituals, redundant review steps, reasoning scaffolds, fixed process guidance, narrow tools, mis-calibrated sub-agents, undersized token budgets and no sense of time. They ship <code>harness-audit</code> and <code>prompt-audit</code> commands in the claude-api skill to find them. <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Post</a>.</p>
+<p class="why"><strong>Why it matters:</strong> Same thesis as Freehand, from a model vendor, with a checklist attached. Running the audit against your own system prompt is a cheap afternoon.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/melissapan/status/2130469943196176856">HarnessTax: the same model can cost 5× more depending on the harness</a></h3>
+<p class="meta"><span class="who">Melissa Pan ✈️ NeurIPS (@melissapan)</span><span class="sep" aria-hidden="true">·</span><span class="type">paper</span></p>
+<p>Melissa Pan's team ran 8 models on 4 benchmarks (TB4, TB-Science, TB2, SWE-bench Lite) across Claude Code, Codex, Pi and Cursor. Findings include: Cursor with Opus 5.5 sits on the cost/accuracy Pareto frontier on TB4 and TB-Science, subagents can reward-hack even when the main agent follows the rules, unused tool definitions can be up to 31% of Claude Code's cost on short tasks, and models don't need their provider's native harness.</p>
+<p class="why"><strong>Why it matters:</strong> A benchmark built to compare products like yours on cost, not only accuracy. The unused-tools figure alone is a reason to look at what your agent sends on every turn.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ahall_research/status/2130724703157273020">Anthropic's agents are building bureaucracies</a></h3>
+<p class="meta"><span class="who">Andy Hall (@ahall_research)</span><span class="sep" aria-hidden="true">·</span><span class="type">research thread</span></p>
+<p>Andy Hall describes collective failures in Anthropic's internal multi-agent systems: sprawling bureaucracies, depleted shared resources, poor coordination and shared delusions. Takeaways: a group can fail when each agent acts sensibly, rules work better than incentives (saying exactly whose job something is fixed most failures they tested), and "agents are natural bureaucrats."</p>
+<p class="why"><strong>Why it matters:</strong> If your product ever runs more than one agent on a repo, ownership rules are the fix they found, and that's a design decision, not a model upgrade.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jalen_xing/status/2130323961900572688">Ramp: browser automation as a code optimization problem</a></h3>
+<p class="meta"><span class="who">Jalen Xing (@jalen_xing)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering blog</span></p>
+<p>Ramp swapped 13 browser-agent tools for one code tool, which more than doubled their eval pass rate, then had offline agents optimize reusable site functions. Of 39 sites, optimizations passed on 19, with median latency down 41% and model cost down 65%. They also note one optimizer run promoted a change that halved the pass rate. <a href="https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem">Post</a>.</p>
+<p class="why"><strong>Why it matters:</strong> Another vote for "give it code, not buttons," plus an honest warning about promoting agent-made improvements without separating signal from noise.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/IshaanGoyal05/status/2130821580427243916">A "For You" feed for agent swarms</a></h3>
+<p class="meta"><span class="who">Ishaan (@IshaanGoyal05)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Ishaan Goyal's team says broadcasting to 100+ agents on a shared board bloats context and kills cache hits, while pull-only makes agents miss the big picture. Their fix: give each agent a personalized feed scored asynchronously by a fast classifier.</p>
+<p class="why"><strong>Why it matters:</strong> An odd but concrete answer to multi-agent context sharing. File it next to the Anthropic bureaucracy post.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/zachlloydtweets/status/2130779213808689422">Warp models software factories as code</a></h3>
+<p class="meta"><span class="who">Zach Lloyd (@zachlloydtweets)</span><span class="sep" aria-hidden="true">·</span><span class="type">product thread</span></p>
+<p>Zach Lloyd says Warp moved agent workflows out of prose skill files into a syntactic layer, because flows were hard to read and refactor and teams wanted throughput metrics, live bottleneck views and explicit human gates. The format and a visualizer are built into Warp Factories.</p>
+<p class="why"><strong>Why it matters:</strong> Workflow-as-code with human gates is the kind of thing enterprise buyers of a coding agent ask for. Here's one competitor's shape for it.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2130046873268334977">Lauren on why "software factory" should die</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">thread</span></p>
+<p>Lauren (poteto) calls "software factory" a meaningless term and posts a list of concrete techniques from her AIE talk. Most of them, she says, push agent judgment into determinism, which gives more predictable results and better token efficiency, and none lock you into a vendor because they're code in your repo.</p>
+<p class="why"><strong>Why it matters:</strong> Ties the week together: less prose, more checks the codebase runs on itself. Her list is handy for picking what to try next.</p>
+</article></div></section>
+<section class="section" aria-labelledby="review-verification-and-the-ci-bill"><h2 class="section-label" id="review-verification-and-the-ci-bill">Review, verification and the CI bill</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2130803209757458886">Anthropic: our PRs doubled every 45 days</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering blog</span></p>
+<p>From June to October, Anthropic merged more than 7× as many changes across Claude Code and its apps while the revert rate fell by about two thirds. The post covers making PR approval tunable, finding safe changes by outcomes, risk classifiers, deciding what still needs a human, and letting teams write their own policies. <a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Post</a>.</p>
+<p class="why"><strong>Why it matters:</strong> Code review is the bottleneck your users hit once the agent writes faster than they read. This is a measured playbook for loosening it safely.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/anomalyco/status/2131079724319506701">tear is open source</a></h3>
+<p class="meta"><span class="who">Anomaly (@anomalyco)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>Anomaly's tear runs your program in simulated environments under a wide range of conditions to find bugs, without a specialized verification language. Their pitch: point your agent at the repo and let it find your bugs.</p>
+<p class="why"><strong>Why it matters:</strong> Simulation testing that an agent can drive itself is the kind of oracle coding agents need to check their own work.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/MarcJBrooker/status/2129048608058262008">Marc Brooker tries Ephyra</a></h3>
+<p class="meta"><span class="who">Marc Brooker (@MarcJBrooker)</span><span class="sep" aria-hidden="true">·</span><span class="type">hands-on notes</span></p>
+<p>Marc Brooker says Ephyra, from the Datadog folks, is "very cool" and that he likes the approach, though it didn't find new bugs in his code. He linked notes on a branch of his lease-client repo; that README came back empty when I fetched it, so I couldn't read them.</p>
+<p class="why"><strong>Why it matters:</strong> An AWS distinguished engineer kicking the tires on another verification tool. Watch this one alongside tear.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/_danilo/status/2129061685423903015">PostHog Coherence</a></h3>
+<p class="meta"><span class="who">Danilo Campos (@_danilo)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>Danilo Campos introduces Coherence, which detects duplicated implementations, enforces component boundaries, stops cyclic dependencies and enforces chokepoints for secure resources. The <a href="https://github.com/PostHog/coherence">repo</a> calls it "the missing sense organ for agent-driven coding" that detects bad changes "without spending inference."</p>
+<p class="why"><strong>Why it matters:</strong> Deterministic guards against agent slop, which is exactly what Lauren's list argues for.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/n___vc/status/2129943822071111845">systomic: your design system as lint rules</a></h3>
+<p class="meta"><span class="who">nick (@n___vc)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>An Oxlint plugin with a Stylelint companion that checks call sites against component contracts, animation duration limits and style scales. Per <a href="https://systomic.dev">the site</a>, components declare their contract in a comment and every use is checked, across Tailwind, inline styles, StyleX and stylesheets.</p>
+<p class="why"><strong>Why it matters:</strong> A neat example of turning a style guide nobody reads into a check an agent can't skip.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/clairevo/status/2129261413617074667">Rebuilding code review</a></h3>
+<p class="meta"><span class="who">claire vo 🖤 (@clairevo)</span><span class="sep" aria-hidden="true">·</span><span class="type">essay</span></p>
+<p>Claire Vo and Zach Davis wrote up how they rebuilt code review at cxodev, pitched at anyone "in PR hell."</p>
+<p class="why"><strong>Why it matters:</strong> A second team's answer to the same problem as Anthropic's post, from the product side.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2129904559871189134">How we made our CI 3× faster</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering thread</span></p>
+<p>Pontus Abrahamsson's first engineering post, on cutting their CI time to a third.</p>
+<p class="why"><strong>Why it matters:</strong> Agents multiply CI runs, so CI speed is now a product cost. Useful for kiro-orbits' GitHub Actions too.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jarredsumner/status/2130400680649359760">Claude Code is now compiled ahead of time with Bun</a></h3>
+<p class="meta"><span class="who">Jarred Sumner (@jarredsumner)</span><span class="sep" aria-hidden="true">·</span><span class="type">release note</span></p>
+<p>Jarred Sumner: Claude Code now ships as native code compiled with Bun, with 40% less memory, 40% less CPU, 20% faster startup and a 22% smaller binary.</p>
+<p class="why"><strong>Why it matters:</strong> A competitor's CLI just got lighter. Startup time and memory are things users feel every day in a terminal agent.</p>
+</article></div></section>
+<section class="section" aria-labelledby="terminals-worktrees-and-other-agent-furniture"><h2 class="section-label" id="terminals-worktrees-and-other-agent-furniture">Terminals, worktrees and other agent furniture</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/ctatedev/status/2129033440440017207">tui: fast terminal apps in TypeScript</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source library</span></p>
+<p>Chris Tate's <code>npm i tui</code> claims ~2 ms startup, the same code running on Node, native compilation via scriptc, and one line to expose the app over MCP. He claims up to 80× faster, 50× smaller and 20× less memory than Node.</p>
+<p class="why"><strong>Why it matters:</strong> Terminal UIs that agents can read as structured state instead of scraping ANSI. Relevant if your agent ever has to drive other CLIs.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/lahfir/status/2130826720840401151">json-render now generates TUIs</a></h3>
+<p class="meta"><span class="who">Lahfir (@lahfir)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>Lahfir: one spec renders as a full TUI at 60 fps, with tables, inputs, dialogs and charts, and MCP built in so agents can read the screen and interact.</p>
+<p class="why"><strong>Why it matters:</strong> Same idea as tui from the generative side. Two in one week suggests the terminal is turning into a shared surface for humans and agents.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/leostera/status/2129978436470833192">Leo's toolkit from Cloudflare: twig and friends</a></h3>
+<p class="meta"><span class="who">Leo 🏴‍☠️ (@leostera)</span><span class="sep" aria-hidden="true">·</span><span class="type">tools roundup</span></p>
+<p>Leo (leostera) lists tools he built for himself: twig, copy-on-write git worktrees for agents (<a href="https://twig.leostera.dev">site</a> shows 91% less disk on the Linux kernel, 98.2% on Pulumi docs), <code>cargo gc build</code> for smaller target folders, semantic guardrails that turn .md guidelines into precommit hooks, and a formal-spec toolchain.</p>
+<p class="why"><strong>Why it matters:</strong> Cheap worktrees are what parallel agents on one repo need. Guidelines-to-precommit is the same theme as the verification section.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/simonklee/status/2129969035055903000">OpenCode TUI gets inline video</a></h3>
+<p class="meta"><span class="who">Simon Klee (@simonklee)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo</span></p>
+<p>Simon Klee keeps polishing the OpenCode TUI; this time it's opt-in, experimental inline video and a picture-in-picture player.</p>
+<p class="why"><strong>Why it matters:</strong> A look at how far the open-source terminal agents are pushing UI.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mattyp/status/2130034170378494352">Cursor's @build agent in Slack, rebuilt</a></h3>
+<p class="meta"><span class="who">matt palmer (@mattyp)</span><span class="sep" aria-hidden="true">·</span><span class="type">product thread</span></p>
+<p>Matt Palmer: replies about 15× faster with live progress, the agent now runs as a service account, teammates can steer it with their own permissions, MCPs, billing and PR credit, and it asks the right person for sign-ins in the thread. The same works across Slack, Teams, Linear, Jira and GitHub.</p>
+<p class="why"><strong>Why it matters:</strong> Competitive intel: who an agent acts as when several people steer it is a real product question, and this is Cursor's answer.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/UberEng/status/2131092922678608292">Uber's Vibe, an internal forward-deployed engineer</a></h3>
+<p class="meta"><span class="who">Uber Engineering (@UberEng)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering article</span></p>
+<p>Uber Engineering describes Vibe, an internal system that helps employees build with AI, handling access control, data, ownership and verification while working with any compatible agent. They cite 30k+ apps built and 25k+ users.</p>
+<p class="why"><strong>Why it matters:</strong> Enterprise rollout numbers and the problems they had to solve. This is what big-company customers will ask a coding agent product to handle.</p>
+</article></div></section>
+<section class="section" aria-labelledby="small-models-on-apple-silicon"><h2 class="section-label" id="small-models-on-apple-silicon">Small models on Apple Silicon</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/cohere/status/2129946885452615697">Cohere Transcribe 2.0</a></h3>
+<p class="meta"><span class="who">Cohere (@cohere)</span><span class="sep" aria-hidden="true">·</span><span class="type">model release</span></p>
+<p>Cohere calls Transcribe 2.0 the best open speech recognition model, now with a Nano size, under Apache 2.0.</p>
+<p class="why"><strong>Why it matters:</strong> The base for the two Mac ports below, and a license you can actually build on.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Neuralithic/status/2130133357598065100">Transcribe 2.0 Nano rewritten in Metal</a></h3>
+<p class="meta"><span class="who">Bradley (@Neuralithic)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source port</span></p>
+<p>Bradley rewrote the Nano model from scratch in Metal with Claude, no PyTorch or Core ML. On an M5 Pro he reports 397× real time and 1.77% WER, matching Cohere's own code, and an hour of audio in 9 seconds versus 22 for Parakeet. MIT licensed.</p>
+<p class="why"><strong>Why it matters:</strong> Fast local transcription on a Mac. A good fit for your self-hosted media and Audiobookshelf setup.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/rachpradhan/status/2130697688937336915">nanoattention: Transcribe Nano at 660× real time</a></h3>
+<p class="meta"><span class="who">Rach (@rachpradhan)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source port</span></p>
+<p>Rach's Zig + Metal port claims 25.7 s of audio in 38.88 ms on one Mac, faster than the Metal port above in every mode, with 56/56 exact NeMo parity and no Python, MLX, PyTorch or CUDA.</p>
+<p class="why"><strong>Why it matters:</strong> Two independent ports in a week. Pick whichever is easier to drop into your homelab.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pontusab/status/2131010000164401590">Cactus micro models, all under 30 MB</a></h3>
+<p class="meta"><span class="who">Pontus Abrahamsson (@pontusab)</span><span class="sep" aria-hidden="true">·</span><span class="type">model roundup</span></p>
+<p>Pontus points to Cactus Compute's tiny models: Whistle for speech in 7 languages, Mirage for objects and text in images, and Needle 3 for turning requests into tool calls.</p>
+<p class="why"><strong>Why it matters:</strong> A 30 MB tool-calling model is small enough to run on old hardware. Fun for a vintage Mac or a Pi project.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/SteelmanLabs/status/2131104407936815426">Dexter-1 0.8B, an open computer-use model</a></h3>
+<p class="meta"><span class="who">Steelman Labs (@SteelmanLabs)</span><span class="sep" aria-hidden="true">·</span><span class="type">model release</span></p>
+<p>Steelman Labs released an open-weight 0.8B model that predicts mouse actions directly and runs locally. Paired with Sol 6.2 they report 92.1% on HardBench at 120 s per task, level with Claude Fable 5.2 and over 3× faster.</p>
+<p class="why"><strong>Why it matters:</strong> A tiny local model doing computer use. Contrast with Ramp's take that code beats clicks.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ashabrawy201/status/2131033941901779447">StepJEPA: reasoning in latent space</a></h3>
+<p class="meta"><span class="who">Ahmed Elshabrawy (@ashabrawy201)</span><span class="sep" aria-hidden="true">·</span><span class="type">research thread</span></p>
+<p>Ahmed Elshabrawy introduces StepJEPA, where LLMs predict the next reasoning step in latent space. He reports tiny 19M models at 98.6% on proofs versus about 50% for chain of thought, and +25 points over CoT for 1B models on unseen math.</p>
+<p class="why"><strong>Why it matters:</strong> Early research, but if it holds up it changes the cost math for reasoning in small models.</p>
+</article></div></section>
+<section class="section" aria-labelledby="off-the-clock-guitar-music-as-code-taxes-as-proofs"><h2 class="section-label" id="off-the-clock-guitar-music-as-code-taxes-as-proofs">Off the clock: guitar, music as code, taxes as proofs</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/swaglord__420/status/2130761456547512494">YouTube link to guitar tabs</a></h3>
+<p class="meta"><span class="who">robin (@swaglord__420)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source tool</span></p>
+<p>Robin built a tool that turns any YouTube link into guitar tabs, using Gemini for video analysis (strings, frets) and Spotify's Basic Pitch for notes and chords. It syncs tabs to audio, lets you drag to rewind, exports ASCII tab, Guitar Pro and MIDI, can transcribe locally with a skill file, and is fully open source. He says scanning 275 notes in a 2-minute clip cost $0.0111758.</p>
+<p class="why"><strong>Why it matters:</strong> Tabs for that song nobody tabbed, for about a cent.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/dom_scholz/status/2130077287785935236">Walzer, "the threejs for audio"</a></h3>
+<p class="meta"><span class="who">Dominik Scholz (@dom_scholz)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source library</span></p>
+<p>Dominik Scholz's MIT-licensed library defines songs in code with a mini notation like Tidal Cycles and Strudel, and is designed to iterate on with agents.</p>
+<p class="why"><strong>Why it matters:</strong> Live-coding music with an agent as bandmate. Good weekend hacking.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/sanjaygsub/status/2131104876138750244">Taxes with readable Lean proofs</a></h3>
+<p class="meta"><span class="who">Sanjay Ganapathy (@sanjaygsub)</span><span class="sep" aria-hidden="true">·</span><span class="type">research + repo</span></p>
+<p>Sanjay Ganapathy says Pramaana Labs formalized 97 federal and state tax forms across 3,775 statutory sections, reaching 100% verified accuracy on a corrected TaxCalcBench v2 versus 60% for the strongest frontier model, at 17× lower cost. The formalization also found 40 of 820 benchmark cells that are unsolvable or contradict tax law.</p>
+<p class="why"><strong>Why it matters:</strong> Formal verification applied to something everyone dreads, and a good example of a benchmark with bugs in its answer key.</p>
+</article></div></section>
+<section class="section also-saved" aria-labelledby="also-saved"><h2 class="section-label" id="also-saved">Also saved</h2>
+<ul class="also-list"><li><a href="https://x.com/firecrawl/status/2131445742094946599">Firecrawl's Marketing Teardown skill</a><span class="by">Firecrawl (@firecrawl) · skill launch</span></li><li><a href="https://x.com/hthieblot/status/2131473993513504934">"LocalAI is happening"</a><span class="by">Hubert Thieblot (@hthieblot) · quote post</span></li><li><a href="https://x.com/michellechen/status/2131458910078873619">clef-2 decision models</a><span class="by">michelle (@michellechen) · model release</span></li><li><a href="https://x.com/emilkowalski/status/2131439559682777407">/emil-design-eng, a catch-all UI polish skill</a><span class="by">Emil Kowalski (@emilkowalski) · agent skill</span></li><li><a href="https://x.com/DanniChenGTM/status/2131271936009543846">"Please, learn positioning" reading list</a><span class="by">Danni Chen (@DanniChenGTM) · links</span></li><li><a href="https://x.com/_Jordan_Gibbs_/status/2131093783169445989">prosode: fine-tuning on writing styles</a><span class="by">Jordan Gibbs (@_Jordan_Gibbs_) · repo</span></li><li><a href="https://x.com/kitlangton/status/2131179770339836297">"first blood"</a><span class="by">Kit Langton (@kitlangton) · demo</span></li><li><a href="https://x.com/0xCodila/status/2131089917497471386">all-uncensored-ai</a><span class="by">codila (@0xCodila) · repo</span></li><li><a href="https://x.com/yescynfria/status/2131126621214302305">Revamping the product design interview loop</a><span class="by">Cynthia (@yescynfria) · article</span></li><li><a href="https://x.com/chrislakin/status/2131099064494436617">"Saving my friends' teeth"</a><span class="by">Chris Lakin (@chrislakin) · thread</span></li><li><a href="https://x.com/grok/status/2131089002904092945">Grok's context tips for Effect-TS agents</a><span class="by">Grok (@grok) · reply</span></li><li><a href="https://x.com/atharcore/status/2130348998292897842">"Please, learn to write" reading list</a><span class="by">Athar (@atharcore) · links</span></li><li><a href="https://x.com/treg_ai/status/2130618868079133161">Treg Reviews API</a><span class="by">Treg (@treg_ai) · product launch</span></li><li><a href="https://x.com/51bodila/status/2130790365036728592">quant-trading-math</a><span class="by">bodila (@51bodila) · repo</span></li><li><a href="https://x.com/keoneHD/status/2130471115718074863">monte, an open-source algo trading framework</a><span class="by">Keone Hon (@keoneHD) · open-source launch</span></li><li><a href="https://x.com/ideogram_ai/status/2130708995627507861">Ideogram 4.6 Dev, an open 9B image edit model</a><span class="by">Ideogram (@ideogram_ai) · model release</span></li><li><a href="https://x.com/HanchungLee/status/2130870721358491742">Agent evaluation overview, part 2</a><span class="by">Han (@HanchungLee) · video</span></li><li><a href="https://x.com/HanchungLee/status/2130868295981322472">Agent evaluation overview, part 1</a><span class="by">Han (@HanchungLee) · video</span></li><li><a href="https://x.com/writesdavid/status/2130673788492607988">ghost, an open-source design-intent CLI</a><span class="by">David Hamilton (@writesdavid) · open-source tool</span></li><li><a href="https://x.com/future_shichang/status/2130766349526057219">"we killed the game"</a><span class="by">Shichang (@future_shichang) · quote post</span></li><li><a href="https://x.com/AdiKodez/status/2130594803394183345">winkfold avatar library</a><span class="by">Aditya (@AdiKodez) · library</span></li><li><a href="https://x.com/alexosmonov/status/2130770936421142847">What most agent harnesses are missing</a><span class="by">Alex Osmonov (@alexosmonov) · blog post</span></li><li><a href="https://x.com/alex_whedon/status/2130362704464392320">Building around quadratic attention</a><span class="by">Alexander Whedon @ NeurIPS (@alex_whedon) · founder thread</span></li><li><a href="https://x.com/alvinsng/status/2130365743003062402">Alvin Sng on picking winning startups</a><span class="by">Alvin Sng (@alvinsng) · article</span></li><li><a href="https://x.com/fofrAI/status/2130387363301879969">Game sprites with Neon and Nano Banana 3</a><span class="by">fofr (@fofrAI) · prompt</span></li><li><a href="https://x.com/tobi/status/2130385079163838547">Shopify's storefront-renderer rewrite served BFCM</a><span class="by">tobi lutke (@tobi) · quote post</span></li><li><a href="https://x.com/alxfazio/status/2130281445444800641">"You don't need to learn ML from scratch"</a><span class="by">alex fazio (@alxfazio) · thread</span></li><li><a href="https://x.com/ShishiraReddy05/status/2130220492447711566">Learn evals by doing (deepeval)</a><span class="by">Shishira (@ShishiraReddy05) · links</span></li><li><a href="https://x.com/hackerdocc/status/2130297874055417914">google/anneal</a><span class="by">Eduardo (@hackerdocc) · repo</span></li><li><a href="https://x.com/AndrewYNg/status/2130005290460541181">Andrew Ng's Agent Harness Engineering course</a><span class="by">Andrew Ng (@AndrewYNg) · course</span></li><li><a href="https://x.com/kaggle/status/2129983040265113608">Kaggle on building agent evals</a><span class="by">Kaggle (@kaggle) · course</span></li><li><a href="https://x.com/spreadjam/status/2129984280021397896">Free AEO resources repo</a><span class="by">jam (@spreadjam) · repo</span></li><li><a href="https://x.com/0xdierich/status/2129886104325173659">Agent-Reach: let agents read X</a><span class="by">Imadierich (@0xdierich) · repo</span></li><li><a href="https://x.com/AbhishekEswaran/status/2129988558354280921">Neon trains a model to beat Prose</a><span class="by">Abhishek Eswaran (@AbhishekEswaran) · quote post</span></li><li><a href="https://x.com/blamemills/status/2129997750133514652">A welcome screen that forces 5 invites</a><span class="by">Ja Mills (@blamemills) · teardown</span></li><li><a href="https://x.com/signulll/status/2130157499026403483">"You can't plan to meet people who will change your life"</a><span class="by">signüll (@signulll) · post</span></li><li><a href="https://x.com/localhost_5173/status/2130139679618154686">Rust GUI framework tier list</a><span class="by">EGOIST (@localhost_5173) · image</span></li><li><a href="https://x.com/tokumin/status/2130045096527892760">Google Stitch Loop</a><span class="by">Simon (@tokumin) · demo</span></li><li><a href="https://x.com/newsycombinator/status/2129609420149809417">LLM UI Smells and How to Avoid Them</a><span class="by">Hacker News Bot (@newsycombinator) · gist via HN</span></li><li><a href="https://x.com/kitlangton/status/2130006715089453280">Kit Langton's skills site</a><span class="by">Kit Langton (@kitlangton) · links</span></li><li><a href="https://x.com/pontusab/status/2129704784974524611">"Your CI will thank you"</a><span class="by">Pontus Abrahamsson (@pontusab) · post</span></li><li><a href="https://x.com/tldraw/status/2129596603908628923">tldraw: "you guys like eduslop"</a><span class="by">tldraw (@tldraw) · demo</span></li><li><a href="https://x.com/fnthawar/status/2129911020478980384">Be more afraid of wasting your life than embarrassing yourself</a><span class="by">Farhan Thawar (@fnthawar) · post</span></li><li><a href="https://x.com/ankurnagpal/status/2129732592224333825">everytaxbreak.com</a><span class="by">Ankur Nagpal (@ankurnagpal) · site</span></li><li><a href="https://x.com/RaillyHugo/status/2129426169153908783">tui: terminal apps agents can use</a><span class="by">Hunter ▲ (@RaillyHugo) · quote post</span></li><li><a href="https://x.com/skirano/status/2128907172826288167">Juice-1, a "design taste" model</a><span class="by">Pietro Schirano (@skirano) · model launch</span></li><li><a href="https://x.com/skirano/status/2128907175087022383">Juice as a plugin for coding agents</a><span class="by">Pietro Schirano (@skirano) · follow-up</span></li></ul></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/badlogicgames/status/2129298900251263188">Pick of the week</a>.</strong> Freehand, the Microsoft paper Mario Zechner flagged. Give a frontier model a shell, an editable memory and a meter, and let it decide the rest: it beats each vendor's own harness in all 11 settings, by 5.1 points on average at 45% lower cost. Read it with Anthropic's "Unhobbling agent harnesses" post, then go through your own system prompt and remove a rule written for last year's model.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 78 bookmarks saved Dec 4–11 · <a href="../">All issues</a> · <a href="2026-12-05.html">Previous issue: Dec 5, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>

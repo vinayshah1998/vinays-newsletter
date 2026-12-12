@@ -58,6 +58,13 @@
       "coverage": "Nov 28–Dec 4",
       "dek": "Forty-one bookmarks: an agent that just runs SQL over its own event log tops the memory benchmarks, TanStack ships oracles for agent-written code, Amp gets an HTTP API, and the terminal turns into an agent host.",
       "bookmarks": 41
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Bookmark Digest, Dec 12, 2026: The Harness That Decides Least",
+      "coverage": "Dec 4–11",
+      "dek": "Seventy-eight bookmarks: Microsoft and Anthropic both say frontier models want less harness, Anthropic merges 7× more PRs while its revert rate drops by two thirds, terminals learn to talk MCP, and Cohere's new speech model gets two Mac ports in a week.",
+      "bookmarks": 78
     }
   ]
 }
