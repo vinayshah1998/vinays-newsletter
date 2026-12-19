@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fifty-six bookmarks: Claude Code&#x27;s best practices move from the prompt to the repo setup, a two-week chaos loop hardens Claude Docs to 60 errors across billions of requests, TypeScript gets both formal verification and deterministic simulation, and Marco Arment points three models at a 35-year-old MP3 encoder.">
+<title>Bookmark Digest, Dec 19, 2026: Verification Is the New Prompt</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.also-saved{margin-top:44px}.also-saved .section-label{margin-bottom:16px}.also-list{list-style:none;margin:0;padding:0;max-width:78ch;border-top:1px solid var(--rule)}.also-list li{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font:16px/1.45 var(--sans)}.also-list a{color:var(--ink);font:400 18px/1.35 var(--serif);background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}.also-list a:hover,.also-list a:focus-visible{color:var(--claret);background-size:100% 1px}.also-list .by{color:var(--muted);font:14px/1.4 var(--sans)}.also-list .by::before{content:'\00a0\00a0'}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Dec 19, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Dec 19, 2026</p>
+<h1>Verification Is the New Prompt</h1>
+<p class="standfirst">Last week's bookmarks were about stripping down the harness; this week's are about what you put in its place. Addy Osmani, ClaudeDevs and Eric Zakariasson all landed on the same thesis: once agents run for hours, prompt craft stops paying off and automated verification loops, mechanical constraints and legible staging environments take over.<br>Rounding out the week: Bun rewrites its compiler five times in a month, GitHub adds an Artifacts tab to pull requests, a native music player unifies streaming with Subsonic, and someone built a Teensy EFI brute-forcer for liquidation MacBooks.</p>
+<p class="dateline"><em>Dec 11–18, 2026 (PT) · 56 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="verification-testing-durable-harnesses"><h2 class="section-label" id="verification-testing-durable-harnesses">Verification, testing &amp; durable harnesses</h2>
+<article class="story lead"><h3><a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents</a></h3>
+<p class="meta"><span class="who">Addy Osmani (@addyosmani)</span><span class="sep" aria-hidden="true">·</span><span class="type">X article</span></p>
+<p>Osmani lays out why automated validation is the highest-leverage lever in agentic coding: without a check, an agent stops when code looks right; with one, it self-corrects before you ever look at a diff. He notes about 90% of the Claude Code team's code is written by Claude, and spells out five traits an agent check needs: single-step execution, unambiguous pass/fail, informative failure messages, determinism and speed.</p>
+<p class="why"><strong>Why it matters:</strong> A crisp rubric for Kiro and kiro-orbits—when you're designing verification skills or CI gates so an engineer can run ten agents instead of two, these five criteria are the checklist.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2133677663692947473">Rethinking Claude Code best practices</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">blog post (claude.dev)</span></p>
+<p>Lydia Hallie's <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">deep dive</a> argues that coding-agent best practices shifted in 2026 from crafting clever prompts to configuring the repository and sandbox. The piece is written to be pasted straight into a Claude session so the agent can help set up long-running, secure, self-verifying workflows.</p>
+<p class="why"><strong>Why it matters:</strong> Direct competitive intel from the Claude Code team on how they're steering users toward repo-level setup over prompt engineering.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2132616929240309832">The "chaos loop" behind the Claude Docs launch</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering post</span></p>
+<p>Three weeks before launch, Claude Docs was a single-node proof of concept; six days after opening to the public, users had created over 4.6M docs with only 60 server errors across billions of requests. Vivek Nair's <a href="https://claude.dev/blog/chaos-loop-claude-docs-launch/">writeup</a> explains how they made staging legible to Claude and let it hammer the service and fix what broke for two weeks.</p>
+<p class="why"><strong>Why it matters:</strong> The cleanest real-world blueprint yet for autonomous pre-launch load and chaos testing—worth mining for how to make backend services legible to coding agents.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ClaudeDevs/status/2132635379463537078">/eval-builder turns past PRs into code-review evals</a></h3>
+<p class="meta"><span class="who">ClaudeDevs (@ClaudeDevs)</span><span class="sep" aria-hidden="true">·</span><span class="type">product demo</span></p>
+<p>A new <code>/eval-builder</code> command in Claude Code mines your own git history for pull requests with known bugs, runs <code>/code-review</code> against them and reports which bugs it caught versus missed.</p>
+<p class="why"><strong>Why it matters:</strong> Turns every past production regression into a zero-effort benchmark—a slick pattern to steal for coding-agent evaluation in KiroCrew.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ericzakariasson/status/2132605256504955043">The Inverted Pyramid of Constraints</a></h3>
+<p class="meta"><span class="who">eric zakariasson (@ericzakariasson)</span><span class="sep" aria-hidden="true">·</span><span class="type">SDLC audit prompt</span></p>
+<p>A full repository-audit prompt built around one rule: push recurring agent feedback as high up the constraint hierarchy as possible—from ephemeral PR comments, up through <code>AGENTS.md</code> prose, to linters/types/CI gates, and ideally into APIs that make bad patterns unrepresentable. It also hunts viral <code>eslint-disable</code> and <code>@ts-ignore</code> suppressions that agents copy and spread.</p>
+<p class="why"><strong>Why it matters:</strong> Pairs directly with Osmani's article and gives you a concrete audit prompt to run on any repo where agents keep repeating the same mistakes.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/gakonst/status/2132895414244237579">Nanocode 1.0: durability as a database problem</a></h3>
+<p class="meta"><span class="who">Georgios Konstantopoulos (@gakonst)</span><span class="sep" aria-hidden="true">·</span><span class="type">release thread</span></p>
+<p>Konstantopoulos ships Nanocode 1.0, an internal agent harness powering Tempo's Pyramid and Paradigm's Centaur that he says is competitive with Codex and Claude Code on Terminal-Bench 4.1 at comparable or lower cost per pass. The core bet: companies will want to own their harness, and durable long-running execution is a database problem.</p>
+<p class="why"><strong>Why it matters:</strong> Strong validation for building first-party cloud agent harnesses—treating agent state and durability like a database rather than an in-memory loop is the right mental model.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/aidenybai/status/2133966772025901418">TLA-ts: formal verification for TypeScript</a></h3>
+<p class="meta"><span class="who">Aiden Bai (@aidenybai)</span><span class="sep" aria-hidden="true">·</span><span class="type">tool launch / video</span></p>
+<p>Aiden Bai introduces TLA-ts, bringing TLA+-style formal verification directly to TypeScript, and says he used it to uncover over 1,000 bugs across open-source repositories.</p>
+<p class="why"><strong>Why it matters:</strong> As agents crank out TypeScript faster than humans can review it, lightweight formal specs that catch state-machine bugs mechanically are suddenly practical.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/jlongster/status/2134006485415866524">Tear: deterministic simulation testing over formal specs</a></h3>
+<p class="meta"><span class="who">James Long (@jlongster)</span><span class="sep" aria-hidden="true">·</span><span class="type">walkthrough video</span></p>
+<p>James Long's Tear hit 2,000 GitHub stars in its first week. In this walkthrough he pitches deterministic simulation testing (DST) as an alternative to formal verification for large apps—you test the real system under controlled chaos instead of keeping a separate formal model in sync.</p>
+<p class="why"><strong>Why it matters:</strong> The exact counterpoint to TLA-ts in the same week; worth watching both to decide where DST beats formal specs for agent-built distributed code.</p>
+</article></div></section>
+<section class="section" aria-labelledby="agent-swarms-interfaces-craft"><h2 class="section-label" id="agent-swarms-interfaces-craft">Agent swarms, interfaces &amp; craft</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/AnthropicAI/status/2132907661876142081">How teams of agents are changing research at Anthropic</a></h3>
+<p class="meta"><span class="who">Anthropic (@AnthropicAI)</span><span class="sep" aria-hidden="true">·</span><span class="type">research report</span></p>
+<p>Anthropic Institute reports that internal agent hours have grown roughly 500-fold since late 2025: the median researcher runs up to 10 agents at once, 38% of agents work in teams of 100 or more, and 99% of public internal messages are now written to or by an agent.</p>
+<p class="why"><strong>Why it matters:</strong> A concrete look at what an engineering org looks like when multi-agent orchestration stops being a demo and becomes the default unit of work.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/thinkymachines/status/2133649998873292857">Inkling Interaction: real-time, always-on collaboration</a></h3>
+<p class="meta"><span class="who">Thinking Machines (@thinkymachines)</span><span class="sep" aria-hidden="true">·</span><span class="type">product launch</span></p>
+<p>Thinking Machines opens <a href="https://thinkingmachines.ai/news/inkling-interaction/">Inkling Interaction</a> to try: an always-on interaction model that watches what you see, say and do, decides when to anticipate, interject or stay quiet, and forks parallel output streams to drive your computer or other models.</p>
+<p class="why"><strong>Why it matters:</strong> Turn-based chat is already feeling dated for coding assistants—training interactivity and interruption timing into the model itself is a big UX shift to watch.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/sqs/status/2132586576387649994">Optimizing Amp's UI for vision-based computer-use agents</a></h3>
+<p class="meta"><span class="who">Quinn Slack (@sqs)</span><span class="sep" aria-hidden="true">·</span><span class="type">product note &amp; prompts</span></p>
+<p>After noticing OpenAI Skydive operated Slack better than Amp, Quinn Slack started adding a <code>Make Actions Visually Recognizable</code> mode, leaning harder on the command palette, and auditing the macOS Accessibility tree—tested by having Skydive drive a local Amp macOS build. Includes three copy-paste UI/AX audit prompts.</p>
+<p class="why"><strong>Why it matters:</strong> You use Amp daily and build developer tools; designing apps so both humans and vision/AX agents can drive them cleanly is becoming table stakes.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/WalidBou07/status/2132636600739778992">Freefall: reverse-engineering OpenAI Skydive in 30 minutes</a></h3>
+<p class="meta"><span class="who">Walid (@WalidBou07)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source demo</span></p>
+<p>Walid used OpenAI Skydive to reverse-engineer Skydive itself, then built an open-source, model-agnostic clone called Freefall in half an hour using Astra 6.3 and Fable 5.2: you talk, it watches your screen and acts before you finish speaking.</p>
+<p class="why"><strong>Why it matters:</strong> Shows how thin the moat is on voice-plus-screen desktop wrappers once frontier multimodal models are commoditized.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/poteto/status/2131783153215766591">Rageprompt like a super overlord</a></h3>
+<p class="meta"><span class="who">lauren (@poteto)</span><span class="sep" aria-hidden="true">·</span><span class="type">playbook post</span></p>
+<p>Poteto's unapologetic playbook for pushing agent swarms hard: megacook five versions in parallel and delete four, swarm 10,000 headless bots to grief a map until every crash is saved as a replay seed and property test, demand empirical verification instead of "it works", and use precise domain vocabulary (coyote time, input buffering, diegetic UI, sound occlusion).</p>
+<p class="why"><strong>Why it matters:</strong> Equal parts funny and dead serious—domain vocabulary plus adversarial property-test swarms is the real secret behind high-taste agent output.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/alexmichael/status/2132289701050532012">Thariq and Poteto's 10-minute prompting lesson for xQc</a></h3>
+<p class="meta"><span class="who">Alex (@alexmichael)</span><span class="sep" aria-hidden="true">·</span><span class="type">video cut</span></p>
+<p>A tight 10-minute edit of OpenAI's Thariq and Lauren (Poteto) coaching xQc live: ask the model to teach you the jargon from reference images, build an F5 debug menu to tweak values live, keep a shared "game bible" workspace, ask for five scrappy prototypes, and save every correction as a skill.</p>
+<p class="why"><strong>Why it matters:</strong> Surprisingly dense with practical habits—especially the F5 live-tweak menu and turning every correction into a reusable skill.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/HamelHusain/status/2132146544363126856">Evals for AI Engineers: the fundamentals in book form</a></h3>
+<p class="meta"><span class="who">Hamel Husain (@HamelHusain)</span><span class="sep" aria-hidden="true">·</span><span class="type">book announcement</span></p>
+<p>Hamel Husain announces <em>Evals for AI Engineers</em>, distilling over 200 hours of teaching 6,000+ students into the model-independent eval fundamentals that won't rot with the next release, with the full table of contents attached.</p>
+<p class="why"><strong>Why it matters:</strong> Good reference to keep handy when designing offline and online eval suites for Kiro's coding agent.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ryanlpeterman/status/2132476956428194011">Mitchell Hashimoto on writing software in the AI era</a></h3>
+<p class="meta"><span class="who">Ryan Peterman (@ryanlpeterman)</span><span class="sep" aria-hidden="true">·</span><span class="type">interview (72 min)</span></p>
+<p>HashiCorp co-founder and Ghostty/Rex creator Mitchell Hashimoto talks through whether he still reads and writes code, why "AI slop is a good thing", avoiding AI psychosis, why GitHub isn't built for serious software development, new-age terminal features, and becoming an IC again.</p>
+<p class="why"><strong>Why it matters:</strong> Hashimoto is one of the sharpest systems engineers thinking through AI workflows without hype—great weekend listen.</p>
+</article></div></section>
+<section class="section" aria-labelledby="compilers-dev-tools-systems"><h2 class="section-label" id="compilers-dev-tools-systems">Compilers, dev tools &amp; systems</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/aiDotEngineer/status/2134068151776395430">Jarred Sumner on Bun AOT and rewriting a compiler 5× in a month</a></h3>
+<p class="meta"><span class="who">AI.Engineer (@aiDotEngineer)</span><span class="sep" aria-hidden="true">·</span><span class="type">conference talk</span></p>
+<p>Jarred Sumner's talk on Bun v1.5 (<code>bun compile</code> AOT machine code, <code>bun lint</code>, <code>bun check</code> targeting TS 7.1, 71–91% lower idle CPU) covers how Claude Code uses Bun and what it's like to rewrite a compiler five times in a month—landing +14.7M / -10.2M LOC in 46 days with frontier coding agents.</p>
+<p class="why"><strong>Why it matters:</strong> A jaw-dropping case study in high-velocity systems engineering with agents, where the human job shifts to architecture and "monitoring the situation."</p>
+</article>
+<article class="story"><h3><a href="https://x.com/yigitkxk/status/2133988982803370052">ZeroGrep: open-source "Repo RAM" for coding agents</a></h3>
+<p class="meta"><span class="who">Yigit (@yigitkxk)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source repo</span></p>
+<p>Built on the tagline "Grep was a workaround for small windows," <a href="https://github.com/yigitkucuk/zerogrep">ZeroGrep</a> claims #1 across GitHub ReviewBench (90.0% High F0.5), VulnBench 2.0 (87.4% F1), CodeReview50 recall, SWE-bench Lite, Loc-Bench and ContextBench.</p>
+<p class="why"><strong>Why it matters:</strong> Context retrieval is still one of the biggest bottlenecks in coding agents; worth inspecting ZeroGrep's indexing architecture against how Kiro navigates large repos.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/GHchangelog/status/2132868349537263904">GitHub Pull Request Artifacts tab in public preview</a></h3>
+<p class="meta"><span class="who">GitHub Changelog (@GHchangelog)</span><span class="sep" aria-hidden="true">·</span><span class="type">product release</span></p>
+<p>GitHub PRs now have a dedicated <a href="https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/">Artifacts tab</a> for attaching commit-scoped Markdown (with images/videos) or interactive HTML evidence—visual comparisons, demos, analysis—that both reviewers and agents can read.</p>
+<p class="why"><strong>Why it matters:</strong> Solves the "show me proof it actually works" problem on agent-authored PRs without dumping screenshots into noisy comment threads.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/championswimmer/status/2132155455061229836">Clove: copy-on-write Git worktrees for coding agents</a></h3>
+<p class="meta"><span class="who">Arnav Gupta (@championswimmer)</span><span class="sep" aria-hidden="true">·</span><span class="type">dev tool</span></p>
+<p>Arnav Gupta flags <a href="https://clove.fast">clove.fast</a>, which uses copy-on-write to eliminate multi-second worktree initialization and multi-gigabyte disk bloat when running parallel coding agents on one laptop.</p>
+<p class="why"><strong>Why it matters:</strong> If you're spinning up parallel worktrees for kiro-orbits or local agent swarms, instant CoW worktrees save both SSD space and setup latency.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2132320688971080096">zerolang: agents writing verified machine code directly</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">demo / project</span></p>
+<p>What started as designing a programming language for agents pivoted to dropping the language entirely: zerolang has agents emit verified machine code directly.</p>
+<p class="why"><strong>Why it matters:</strong> Wild boundary-pushing experiment—even if human-readable source stays mandatory for teams, verified direct-to-machine-code generation is a fascinating edge case.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/PlanetScale/status/2133264227485823314">Go vs Rust: what happens under the hood</a></h3>
+<p class="meta"><span class="who">PlanetScale (@PlanetScale)</span><span class="sep" aria-hidden="true">·</span><span class="type">technical comparison</span></p>
+<p>PlanetScale's <a href="https://planetscale.com/blog/go-vs-rust">deep dive</a> compares what each compiler puts in the binary, how memory and concurrency work under the hood, and when to pick which—framed around a 2026 reality where developer time is no longer the only bottleneck.</p>
+<p class="why"><strong>Why it matters:</strong> A clean systems refresher, especially now that coding agents lower the friction of writing Rust for performance-critical services.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/its_tommy_zinn/status/2133640138949615981">Building production Rust with Bazel</a></h3>
+<p class="meta"><span class="who">Tommy Zinnatullin | BuildFetch (@its_tommy_zinn)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering tips</span></p>
+<p>Four production Rust habits: split code into tiny modules for fine-grained cache invalidation, turn on pipelined compilation, use a shared Bazel remote cache (his monorepo hits 97% monthly), and replace unit/integration tests with Lean proofs where possible.</p>
+<p class="why"><strong>Why it matters:</strong> Fast incremental builds and high remote-cache hit rates matter even more when agents run build-test loops dozens of times per hour.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Hi_Mrinal/status/2131947741760897260">DBCooker: a database kernel-specialized coding agent harness</a></h3>
+<p class="meta"><span class="who">Mrinal (@Hi_Mrinal)</span><span class="sep" aria-hidden="true">·</span><span class="type">paper (arXiv 2612.13739)</span></p>
+<p>Mrinal recommends reading and implementing <a href="https://arxiv.org/abs/2612.13739">DBCooker</a>, a paper from SJTU, Tsinghua and NUS on a specialized coding-agent harness for synthesizing native built-in functions inside complex database kernels.</p>
+<p class="why"><strong>Why it matters:</strong> A concrete counterpoint to generic "minimal harness" orthodoxy: shows what domain-specialized scaffolding still buys you inside gnarly C/C++ kernels.</p>
+</article></div></section>
+<section class="section" aria-labelledby="audio-local-models-hardware-hacking"><h2 class="section-label" id="audio-local-models-hardware-hacking">Audio, local models &amp; hardware hacking</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/marcoarment/status/2133723970650444150">FLAME: AI-improved LAME MP3 encoding at 64–96 kbps</a></h3>
+<p class="meta"><span class="who">Marco Arment (@marcoarment)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source codec</span></p>
+<p>Marco Arment used Fable, Neon, Astra and a Mac Studio to modify the 35-year-old LAME MP3 encoder into <a href="https://github.com/marcoarment/flame">FLAME</a> for Forecast. The output is standard CBR MP3 playable everywhere, with a substantial quality leap in the 64–128 kbps range; he tells the full story on <a href="https://atp.fm/722">ATP #722</a> at 2:07:31.</p>
+<p class="why"><strong>Why it matters:</strong> Dead-center intersection of your audio nerdery and coding agents—using frontier models to tune psychoacoustics on a legacy C codebase.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/zeddotdev/status/2131796594597011648">Sonora: one native music player for streaming, Subsonic &amp; local files</a></h3>
+<p class="meta"><span class="who">Zed (@zeddotdev)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source app</span></p>
+<p>Zed highlights Pavel Olizko's <a href="https://sonorahq.org">Sonora</a> (GPL-3.0, macOS/Linux/Windows), a native player unifying Spotify, Apple Music, YouTube Music, Tidal, Deezer, Jellyfin, Plex, Subsonic and local files—complete with parametric EQ, AutoEQ profiles, bit-perfect lossless output, word-synced lyrics and shared listening sessions.</p>
+<p class="why"><strong>Why it matters:</strong> Speaks Subsonic out of the box—meaning it can sit right on top of your Navidrome homelab library alongside streaming, with real audiophile EQ.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/WhisperNotesHQ/status/2132423778122760487">Optimized Core ML port of Cohere Transcribe 2 Nano</a></h3>
+<p class="meta"><span class="who">Whisper Notes (@WhisperNotesHQ)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source model port</span></p>
+<p>Whisper Notes open-sourced its Core ML conversion of Cohere Transcribe 2 Nano: on an M5 MacBook Air it ran 6.3× faster than PyTorch (GPU, BF16) with 97% less peak memory, beating three other public Core ML ports on Mac and iPhone.</p>
+<p class="why"><strong>Why it matters:</strong> Follows up last week's Cohere speech ports with real numbers on Apple Silicon—great if you want fast, private local transcription.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/naklecha/status/2133038098212684116">Caramel-2: open-source human-sounding voice model on a MacBook</a></h3>
+<p class="meta"><span class="who">naklecha (@naklecha)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source model / demo</span></p>
+<p>Naklecha releases Caramel-2, a free, open-source voice model trained to sound remarkably human while running locally on a MacBook.</p>
+<p class="why"><strong>Why it matters:</strong> Pairs with local Core ML transcription for an all-local voice loop on Apple Silicon with zero API latency or cost.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ardchain/status/2133620519270223967">Turning a $3 ESP32 into an Apple Find My tracker</a></h3>
+<p class="meta"><span class="who">ard (@ardchain)</span><span class="sep" aria-hidden="true">·</span><span class="type">hardware hack / explainer</span></p>
+<p>An open-source firmware turns a $3 ESP32 into a global tracker with no SIM, GPS chip or subscription: it broadcasts a 31-byte NIST P-224 public key stamped with Apple's <code>0x004C</code> BLE ID so passing iPhones encrypt and upload its location to Apple's servers. No UWB precision arrow, just BLE.</p>
+<p class="why"><strong>Why it matters:</strong> Peak low-level hardware cleverness—31 bytes of BLE piggybacking on a two-billion-device mesh.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ChamoAlzado/status/2132536454329102604">efi-bruteforce: bypassing EFI lock on auction MacBooks</a></h3>
+<p class="meta"><span class="who">Torcuato (@ChamoAlzado)</span><span class="sep" aria-hidden="true">·</span><span class="type">hardware repo</span></p>
+<p>Replying to a thread on hunting insolvency-auction MacBooks, Torcuato links <a href="https://github.com/rivassec/efi-bruteforce">rivassec/efi-bruteforce</a>, which automates EFI password entry via a Teensy USB HID device.</p>
+<p class="why"><strong>Why it matters:</strong> Handy bit of vintage/second-hand Mac repair lore if you ever pick up a locked Intel Mac from a liquidation lot.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ThiboNeveu/status/2132813383783141429">Dust: 2B–9B models that write 3D assets as Python code</a></h3>
+<p class="meta"><span class="who">Thibault Neveu (@ThiboNeveu)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-weights release</span></p>
+<p>Thibault Neveu's team releases Dust (2B, 4B, 9B) along with a preprint, a 116K-program training corpus and quantized ComfyUI builds. From text, up to four images or a drawing sheet, it outputs clean, editable Python with real dimensions and materials for hard-surface, CAD and organic 3D assets on a single GPU.</p>
+<p class="why"><strong>Why it matters:</strong> Generating editable parametric code instead of raw meshes is a much cleaner fit for CAD and hardware projects—and running at 2B–9B locally is wild.</p>
+</article></div></section>
+<section class="section" aria-labelledby="ui-craft-product-career"><h2 class="section-label" id="ui-craft-product-career">UI craft, product &amp; career</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/thegomezdude/status/2132802488319484170">TasteLab: PostHog's local MCP for UI &amp; copy calibration</a></h3>
+<p class="meta"><span class="who">fernando (@thegomezdude)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source MCP</span></p>
+<p>PostHog's <a href="https://github.com/postHog/tastelab">TasteLab</a> is a local web UI and MCP server: your coding agent sends HTML sketches, motion studies or copy variants to the browser, you edit copy inline or draw on a canvas, and TasteLab returns structured feedback before production code gets written.</p>
+<p class="why"><strong>Why it matters:</strong> Closes the tightest gap in agentic frontend work—calibrating taste and visual direction in seconds instead of fighting five rounds of text prompts.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/emilkowalski/status/2133541558259515411">/ui-research: a skill for deciding what to build first</a></h3>
+<p class="meta"><span class="who">Emil Kowalski (@emilkowalski)</span><span class="sep" aria-hidden="true">·</span><span class="type">agent skill / demo</span></p>
+<p>Emil Kowalski shares a <code>/ui-research</code> skill built on the premise that implementation is getting cheap, so the real bottleneck is deciding what to build—it researches a problem space and existing UI patterns before you commit to a design.</p>
+<p class="why"><strong>Why it matters:</strong> A great complement to TasteLab and a clean example of shifting agent skills upstream from coding into product discovery.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/emilkowalski/status/2132451577638044081">17 favorite prompts for building better interfaces</a></h3>
+<p class="meta"><span class="who">Emil Kowalski (@emilkowalski)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt collection</span></p>
+<p>Kowalski curated <a href="https://aiforui.dev/prompts">aiforui.dev/prompts</a>—17 concrete, copy-paste UI prompts linked to their original posts, targeting layout shift, slow connections, bloated web fonts, mobile breakage and post-model-upgrade audits.</p>
+<p class="why"><strong>Why it matters:</strong> Bookmark-worthy polish checklist to feed an agent right before shipping any web UI.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/almonk/status/2132908717628879123">Paper Components: agent-native design synced to real code</a></h3>
+<p class="meta"><span class="who">almonk (@almonk)</span><span class="sep" aria-hidden="true">·</span><span class="type">product reaction</span></p>
+<p>Almonk raves about Paper's new Components launch—rebuilt to be agent-native with real code sync, intuitive slots and overrides so design exploration doesn't fork away from production code.</p>
+<p class="why"><strong>Why it matters:</strong> Another data point in the convergence of design tools and live codebases now that agents can edit both.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/lennysan/status/2132552453736354266">Jeff Patton on "dancing bearware" and product reality</a></h3>
+<p class="meta"><span class="who">Lenny Rachitsky (@lennysan)</span><span class="sep" aria-hidden="true">·</span><span class="type">podcast takeaways</span></p>
+<p>Lenny summarizes Jeff Patton's blunt reality check: most AI apps today are "dancing bearware"—people are amazed the bear dances at all, with zero proof it solves a real problem. AI will build your idea as fast as you want, but customers still only care whether they see it, try it, use it, keep using it and tell friends.</p>
+<p class="why"><strong>Why it matters:</strong> Sharp grounding for anyone building a coding-agent product: speed of shipping is no substitute for talking to real users every week.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/_vhawk19_/status/2132764195758461090">PostHog's playbook for getting the first 1,000 users</a></h3>
+<p class="meta"><span class="who">vhawk19 will get you on teenytiny (@_vhawk19_)</span><span class="sep" aria-hidden="true">·</span><span class="type">founder essay</span></p>
+<p>Calling it the best 0-to-1K growth post they've read, vhawk19 links CEO James Hawkins's <a href="https://posthog.com/founders/first-1000-users">PostHog essay</a> on why getting the first thousand users is harder than going from 1M to 100M.</p>
+<p class="why"><strong>Why it matters:</strong> Useful product-distribution reading for Kiro and any side projects you ever decide to put in front of developers.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/GergelyOrosz/status/2132020016723697894">swyx's Learn in Public handbook is now free</a></h3>
+<p class="meta"><span class="who">Gergely Orosz (@GergelyOrosz)</span><span class="sep" aria-hidden="true">·</span><span class="type">free book</span></p>
+<p>Gergely Orosz notes that swyx's previously paid tech-career book at <a href="https://learninpublic.org">learninpublic.org</a> is now free—arguing its focus on the non-coding parts of engineering (writing, collaborating, getting noticed) matters even more as AI handles more of the raw code.</p>
+<p class="why"><strong>Why it matters:</strong> Timely reminder that taste, writing and visible engineering judgment compound faster than raw syntax fluency.</p>
+</article></div></section>
+<section class="section also-saved" aria-labelledby="also-saved"><h2 class="section-label" id="also-saved">Also saved</h2>
+<ul class="also-list"><li><a href="https://x.com/QuinnyPig/status/2134034382126223717">Corey Quinn on Ardia Browser: "do not sleep on this thing"</a><span class="by">Corey Quinn (@QuinnyPig) · tool rec</span></li><li><a href="https://x.com/spreadjam/status/2133683661899960731">OpenAEO: ChatGPT ranking strategist prompt &amp; Claude Code skill</a><span class="by">jam (@spreadjam) · prompt &amp; skill</span></li><li><a href="https://x.com/0xCodila/status/2133668581871177842">101% of Astra 6.3: 16 Codex skills from OpenAI docs &amp; engineers</a><span class="by">codila (@0xCodila) · GitHub repo</span></li><li><a href="https://x.com/GergelyOrosz/status/2133595504235712702">Career cheat code: write on your own blog and share your talks</a><span class="by">Gergely Orosz (@GergelyOrosz) · career note</span></li><li><a href="https://x.com/itseieio/status/2133321884825698736">xkcd 3338: "Internet Friends"</a><span class="by">nolen (@itseieio) · comic</span></li><li><a href="https://x.com/ardovalexey/status/2133277773422882874">Augmenting reality with a projector instead of a VR headset</a><span class="by">Alexey Ardov (@ardovalexey) · video demo</span></li><li><a href="https://x.com/mscccc/status/2132568033751445678">Hand your agent John Nunemaker's "Fewer and Faster" perf essay</a><span class="by">Mike Coutermarsh (@mscccc) · perf tip</span></li><li><a href="https://x.com/kunchenguid/status/2132557921666081089">Warning: official <code>agy acp --agent</code> flags can get Google Antigravity accounts banned</a><span class="by">Kun Chen (@kunchenguid) · heads-up</span></li><li><a href="https://x.com/jxnlco/status/2132531031660224540">Two-image post on learning by trying to do</a><span class="by">jason (@jxnlco) · image post</span></li><li><a href="https://x.com/shimteri/status/2132219725514260815">teri's reflection on recruiting over the past year</a><span class="by">teri (@shimteri) · X article</span></li><li><a href="https://x.com/ti_codes/status/2132132896186229131">Real take-home assessments from 170+ tech companies with runnable starters</a><span class="by">srishti (@ti_codes) · GitHub repo</span></li><li><a href="https://x.com/mdanassaif/status/2132077910400065776">Inkfolk: deterministic open-source avatar generator (242M faces)</a><span class="by">Mohd Anas (@mdanassaif) · open-source tool</span></li><li><a href="https://x.com/simonklee/status/2132062103934804366">OpenCode native Rust terminal preview builds (<code>opencode-native update</code>)</a><span class="by">Simon Klee (@simonklee) · release</span></li><li><a href="https://x.com/ohtakamitaka/status/2132055907299475650">Kling 4.5 × Astra 6.3 Masaaki Yuasa-style AI anime clip</a><span class="by">オオタカ三鷹 | 音楽動画 (@ohtakamitaka) · video clip</span></li><li><a href="https://x.com/h4nkdog/status/2131838661339529245">Astra 6.3 directing Midjourney 9 + Codex + fal MCP for concept art</a><span class="by">Hank (@h4nkdog) · video demo</span></li><li><a href="https://x.com/kmdrfx/status/2131825649447043423">Baku: warm headless Blender for agents with snapshots and exact rollback</a><span class="by">kmdr (@kmdrfx) · tool demo</span></li><li><a href="https://x.com/WhatMathMeans/status/2131797854528188898">Author thread on light circulating in Luminet's dodecahedral space</a><span class="by">Ryan Hendrix (@WhatMathMeans) · physics thread</span></li><li><a href="https://x.com/jarredsumner/status/2131655130609266820">Next Bun: <code>bun check -i</code> incremental type-checking targeting TS 7.1</a><span class="by">Jarred Sumner (@jarredsumner) · release preview</span></li></ul></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/marcoarment/status/2133723970650444150">Pick of the week</a>.</strong> Marco Arment's FLAME. He pointed Fable, Neon, Astra and a Mac Studio at the 35-year-old LAME MP3 encoder and squeezed a real quality jump out of standard 64–96 kbps CBR MP3—playable everywhere, no new format required. Half of this week's feed is agents refactoring SaaS apps; this one actually made a decades-old audio codec better.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 56 bookmarks saved Dec 11–18 · <a href="../">All issues</a> · <a href="2026-12-12.html">Previous issue: Dec 12, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>

@@ -65,6 +65,13 @@
       "coverage": "Dec 4–11",
       "dek": "Seventy-eight bookmarks: Microsoft and Anthropic both say frontier models want less harness, Anthropic merges 7× more PRs while its revert rate drops by two thirds, terminals learn to talk MCP, and Cohere's new speech model gets two Mac ports in a week.",
       "bookmarks": 78
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Bookmark Digest, Dec 19, 2026: Verification Is the New Prompt",
+      "coverage": "Dec 11–18",
+      "dek": "Fifty-six bookmarks: Claude Code's best practices move from the prompt to the repo setup, a two-week chaos loop hardens Claude Docs to 60 errors across billions of requests, TypeScript gets both formal verification and deterministic simulation, and Marco Arment points three models at a 35-year-old MP3 encoder.",
+      "bookmarks": 56
     }
   ]
 }
