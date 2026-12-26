@@ -72,6 +72,13 @@
       "coverage": "Dec 11–18",
       "dek": "Fifty-six bookmarks: Claude Code's best practices move from the prompt to the repo setup, a two-week chaos loop hardens Claude Docs to 60 errors across billions of requests, TypeScript gets both formal verification and deterministic simulation, and Marco Arment points three models at a 35-year-old MP3 encoder.",
       "bookmarks": 56
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Bookmark Digest, Dec 26, 2026: The Font Is the Model",
+      "coverage": "Dec 19–25",
+      "dek": "Twenty-five holiday-week bookmarks: OpenCode flips to Code Mode, Mitchell Hashimoto moves Rex past the terminal emulator, an open-source Mac computer-use agent hits 82 ms on Apple's Neural Engine, and two engineers cram neural nets into OpenType fonts.",
+      "bookmarks": 25
     }
   ]
 }

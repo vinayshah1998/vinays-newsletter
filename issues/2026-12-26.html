@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Twenty-five holiday-week bookmarks: OpenCode flips to Code Mode, Mitchell Hashimoto moves Rex past the terminal emulator, an open-source Mac computer-use agent hits 82 ms on Apple&#x27;s Neural Engine, and two engineers cram neural nets into OpenType fonts.">
+<title>Bookmark Digest, Dec 26, 2026: The Font Is the Model</title>
+<style>
+:root{--paper:#FFF1E5;--card:#F2DFCE;--rule:#CCC1B7;--ink:#33302E;--muted:#66605C;--claret:#990F3D;--oxford:#0F5499;--teal:#0D7680;
+--serif:Georgia,'Times New Roman',Times,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--oxford);outline-offset:2px;border-radius:2px}
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.edition{color:var(--muted)}
+.masthead{border-bottom:1px solid var(--rule);padding:48px 0 36px}
+.eyebrow{margin:0 0 14px;font:600 14px/1 var(--sans);color:var(--claret);letter-spacing:.02em}
+h1{margin:0 0 18px;font:400 clamp(36px,6vw,64px)/1.05 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.standfirst{margin:0 0 20px;font:400 clamp(19px,2.2vw,23px)/1.45 var(--serif);color:var(--ink);max-width:62ch}
+.dateline{margin:0;font:14px/1.4 var(--sans);color:var(--muted);padding-top:14px;border-top:1px solid var(--rule);display:inline-block}
+.dateline em{font-style:normal}
+main{padding:12px 32px 64px}
+.section{margin-top:44px}
+.section-label{margin:0 0 24px;padding-top:12px;border-top:4px solid var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 48px}
+.story{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--rule);max-width:70ch}
+.story h3{margin:0 0 8px;font:400 24px/1.25 var(--serif);letter-spacing:-.005em}
+.story h3 a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}
+.story h3 a:hover,.story h3 a:focus-visible{color:var(--claret);background-size:100% 1px}
+.meta{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.who{font-weight:600;color:var(--ink)}
+.story p{margin:0 0 14px}
+.story p a,.pick p a{color:var(--oxford);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.story p a:hover,.pick p a:hover{color:var(--claret)}
+.why{margin:16px 0 0!important;padding:10px 0 10px 16px;border-left:3px solid var(--teal);font:16px/1.55 var(--sans);background:linear-gradient(90deg,rgba(13,118,128,.07),rgba(13,118,128,0) 85%)}
+.why strong{color:var(--teal);font-weight:700}
+code{font:.84em var(--mono);background:var(--card);padding:1px 5px;border-radius:2px}
+.lead{max-width:none;display:grid;grid-template-columns:1fr;gap:0 48px;padding-bottom:36px;margin-bottom:36px}
+.lead h3{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.01em}
+.lead > p:not(.meta):not(.why){font-size:19px;max-width:66ch}
+.pick{margin:56px 0 0;background:var(--card);border-top:4px solid var(--claret);padding:28px 32px 30px}
+.pick .section-label{border-top:0;padding-top:0;color:var(--claret);margin-bottom:14px}
+.pick p{margin:0;font:400 clamp(19px,2vw,22px)/1.5 var(--serif);max-width:68ch}
+.pick p strong a{font-weight:700}
+.foot{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.foot em{font-style:normal}
+@media (min-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .grid .story{max-width:none}
+ .lead{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h h" "m m" "b w"}
+ .lead h3{grid-area:h;max-width:28ch}.lead .meta{grid-area:m}.lead > p:nth-of-type(2){grid-area:b}.lead .why{grid-area:w;align-self:start;margin-top:0!important}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .wrap,main{padding-left:18px;padding-right:18px}
+ .masthead{padding:32px 0 28px}
+ .story h3{font-size:21px}
+ .pick{padding:22px 20px;margin-left:-18px;margin-right:-18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.also-saved{margin-top:44px}.also-saved .section-label{margin-bottom:16px}.also-list{list-style:none;margin:0;padding:0;max-width:78ch;border-top:1px solid var(--rule)}.also-list li{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font:16px/1.45 var(--sans)}.also-list a{color:var(--ink);font:400 18px/1.35 var(--serif);background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:color .15s,background-size .2s}.also-list a:hover,.also-list a:focus-visible{color:var(--claret);background-size:100% 1px}.also-list .by{color:var(--muted);font:14px/1.4 var(--sans)}.also-list .by::before{content:'\00a0\00a0'}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="brand">Bookmark Digest</span><span class="edition">Dec 26, 2026</span></div></div>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Bookmark Digest · Dec 26, 2026</p>
+<h1>The Font Is the Model</h1>
+<p class="standfirst">Holiday weeks are supposed to be quiet; your bookmarks disagree. The serious infrastructure thread this week is about collapsing layers: OpenCode replaces bloated tool registries with a single JavaScript <code>execute</code> call, Vercel Labs' <code>zero prove</code> formally verifies agent-written machine code with no compiler in between, and both Mitchell Hashimoto's Rex and Stencil's Tern 1.0 are reimagining what a terminal workspace even is.<br>The strangest—and most delightful—thread is models migrating into places they have no business living: an 82 ms local Mac computer-use agent on Apple's Neural Engine, a 997 KB tree-shaken ffmpeg Wasm binary, and a pair of OpenType fonts that detect AI slop and redact PII without a single line of JavaScript.</p>
+<p class="dateline"><em>Dec 19–25, 2026 (PT) · 25 bookmarks, every one of them</em></p>
+</div></header>
+<main id="main" class="wrap">
+<section class="section" aria-labelledby="agent-harnesses-workflows-evals"><h2 class="section-label" id="agent-harnesses-workflows-evals">Agent harnesses, workflows &amp; evals</h2>
+<article class="story lead"><h3><a href="https://x.com/opencode/status/2135839794999496852">OpenCode flips to Code Mode by default</a></h3>
+<p class="meta"><span class="who">OpenCode (@opencode)</span><span class="sep" aria-hidden="true">·</span><span class="type">architecture note (anoma.ly)</span></p>
+<p>Ahead of making Code Mode the default in OpenCode, the team published a <a href="https://anoma.ly/notes/codemode/">writeup</a> on why upfront tool registries bloat context and hurt tool selection. Instead of exposing dozens of discrete tools, the agent gets a single <code>execute</code> tool to run JavaScript that invokes tools as normal functions, chaining fetches, filters, and loops without a model round-trip per step.</p>
+<p class="why"><strong>Why it matters:</strong> Direct harness architecture intel for Kiro: replacing wide tool schemas with a programmatic <code>execute</code> loop is rapidly becoming the standard way to scale agent toolsets without drowning the context window.</p>
+</article>
+<div class="grid"><article class="story"><h3><a href="https://x.com/capydotai/status/2136627922618429458">Capy Docks: run Capy on your own compute</a></h3>
+<p class="meta"><span class="who">Capy (@capydotai)</span><span class="sep" aria-hidden="true">·</span><span class="type">product launch</span></p>
+<p>Capy announced Docks, letting teams run Capy agents on their own hardware, private networks, and internal services—either on a single server or pooled across a cluster. It works with Docker out of the box and supports custom provider scripts.</p>
+<p class="why"><strong>Why it matters:</strong> Worth tracking how hosted coding-agent products are solving the enterprise private-network and BYO-compute story without forcing full self-hosting.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/pidotdev/status/2135058615635677524">Pi Roam: multiplayer agentic workspaces</a></h3>
+<p class="meta"><span class="who">Pi (@pidotdev)</span><span class="sep" aria-hidden="true">·</span><span class="type">alpha launch (pi.dev/roam)</span></p>
+<p><a href="https://pi.dev/roam">Pi Roam</a> brings the malleability of the Pi CLI to desktop, browser, and always-on servers, adding three primitives for multiplayer agentic apps: an agent harness, shared state, and role-based permissions from Viewers to Admins. It ships with a coding app and pitches everything from shared calendars to collaborative games.</p>
+<p class="why"><strong>Why it matters:</strong> A clean look at the next abstraction layer above single-player coding agents: persistent, browser-reachable workspaces with shared state and granular roles.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/ctatedev/status/2135111060508254699">zero prove: formal verification for agent-written machine code</a></h3>
+<p class="meta"><span class="who">Chris Tate (@ctatedev)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source release (vercel-labs/zerolang)</span></p>
+<p>Experimental in v0.14.3 of <a href="https://github.com/vercel-labs/zerolang">vercel-labs/zerolang</a>, <code>zero prove</code> targets agents that emit machine code directly without a compiler. It chains four stages—intent, exact spec checked against intent, runnable machine code, and a formal proof that the emitted bytes satisfy the spec.</p>
+<p class="why"><strong>Why it matters:</strong> Last week's bookmarks were about testing loops; this pushes the verification thesis to its logical extreme by proving the bytes themselves match the spec.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/posthog/status/2135811899669528617">PostHog's 'FDE brain': scaling forward-deployed engineers with a Git wiki</a></h3>
+<p class="meta"><span class="who">PostHog (@posthog)</span><span class="sep" aria-hidden="true">·</span><span class="type">X article</span></p>
+<p>PostHog's forward-deployed engineering team explains how they avoid starting every customer engagement from scratch: a shared Git repo of Markdown files—inspired by Andrej Karpathy's LLM Wiki—that both humans and agents read and write, turning past engagements into reusable playbooks, schemas, and agent skills.</p>
+<p class="why"><strong>Why it matters:</strong> A concrete, low-ceremony pattern for compounding team knowledge so agents actually get smarter across projects instead of re-deriving context every session.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Diyi_Yang/status/2134724432212209736">Stanford CS329Z: Engineering AI Agents (full course online)</a></h3>
+<p class="meta"><span class="who">Diyi Yang (@Diyi_Yang)</span><span class="sep" aria-hidden="true">·</span><span class="type">course materials (cs329z.stanford.edu)</span></p>
+<p>Diyi Yang, Michael Ryan, and John Yang released all slides, recordings, and homeworks for <a href="https://cs329z.stanford.edu/">Stanford CS329Z</a>, covering compound AI systems, RAG, tool use, memory, multi-agent teams, coding agents, and evals. Homeworks require building an agent harness and designing eval tasks, graded via oral quizzes, with guest lectures on Terminal-Bench and SWE-bench.</p>
+<p class="why"><strong>Why it matters:</strong> A strong reference syllabus if you want to pull specific lectures on Terminal-Bench, SWE-bench, or harness design—and the oral-quiz grading format is a neat anti-slop idea.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/DynamicWebPaige/status/2134407799593697774">Kaggle &amp; Google DeepMind launch a $5M Benchmark Fund</a></h3>
+<p class="meta"><span class="who">Paige Bailey (@DynamicWebPaige)</span><span class="sep" aria-hidden="true">·</span><span class="type">grant program</span></p>
+<p>Paige Bailey highlighted Kaggle and Google DeepMind's $5M Benchmark Fund—a 'Request for Benchmarks' offering free frontier inference, Terminal-Bench Harbor sandboxes, and auto-updating Kaggle leaderboards whenever new models drop. Priority areas include real-world ops, biomedical pipelines, GPU kernels, and agent honesty, multi-agent teams, and computer use.</p>
+<p class="why"><strong>Why it matters:</strong> Good barometer for where frontier labs feel eval-blind right now, especially multi-agent coordination and computer use.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/theo/status/2136194325327577088">Theo's overnight codebase-cleanup prompt pack</a></h3>
+<p class="meta"><span class="who">Theo - t3.gg (@theo)</span><span class="sep" aria-hidden="true">·</span><span class="type">prompt thread</span></p>
+<p>Prompted by a 2x Claude limit boost before a reset, Theo dumped a <a href="https://x.com/theo/status/2136193752117252340">thread</a> of battle-tested overnight maintenance prompts: auditing agent configs to preserve 6+ months of history, hunting slow tool calls and compute bottlenecks, running multi-subagent slop audits, purging flaky unit tests, parallelizing slow CI, triaging stale PRs, and turning recurring agent failures into evals.</p>
+<p class="why"><strong>Why it matters:</strong> Several of these—especially mining agent history for slow tool calls and recurring failure evals—translate directly to KiroCrew and <code>kiro-orbits</code>.</p>
+</article></div></section>
+<section class="section" aria-labelledby="next-gen-terminals-lua-wasm-plumbing"><h2 class="section-label" id="next-gen-terminals-lua-wasm-plumbing">Next-gen terminals, Lua &amp; Wasm plumbing</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/mitchellh/status/2135139540893577598">First non-terminal blocks in Mitchell Hashimoto's Rex</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">product demo</span></p>
+<p>Hashimoto demoed a filesystem browser and data viewer built with the Rex Block SDK—registered at runtime, with no pty, no shell, and no child process. Blocks can advertise both terminal and upcoming native graphical UIs while tapping native windowing, cross-host drag/drop, and structured APIs. 'In 2026, Rex was compared to terminals and things like tmux,' he writes. 'The divergence begins.'</p>
+<p class="why"><strong>Why it matters:</strong> A glimpse of where developer workspaces are heading once terminals stop pretending everything is a 1978 character grid.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitchellh/status/2135149987374027048">Custom Rex blocks in pure Lua (Rex Server 1.1 preview)</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">architecture note</span></p>
+<p>A follow-up on how Rex Server 1.1 preview lets you write custom non-terminal blocks in pure Lua with custom methods, event handlers, keybinds, UIs, and persisted state. Under the hood, Rex spawns a separate process owning the Lua VM that speaks the same JSON-over-HTTP block protocol as native binary plugins.</p>
+<p class="why"><strong>Why it matters:</strong> Clean plugin architecture worth admiring: isolating a scripting VM behind the exact same IPC protocol as compiled plugins gives you fast prototyping without special-casing the host.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/mitchellh/status/2135824068561801706">Tuning Rex's embedded Lua VM since 1.0</a></h3>
+<p class="meta"><span class="who">Mitchell Hashimoto (@mitchellh)</span><span class="sep" aria-hidden="true">·</span><span class="type">engineering deep dive</span></p>
+<p>Hashimoto shared performance and resource-usage gains in Rex's Lua runtime since 1.0, explaining why Lua is such a strong fit for extensible dev tools: agents write it effortlessly, it hot-reloads without compiling, and running it in an OS-sandboxed external process (using Linux cgroups where available) keeps it contained. He credits undergrad OS and compilers courses—and 10+ VMs implemented—for making the wins possible.</p>
+<p class="why"><strong>Why it matters:</strong> Hits the sweet spot of systems craft and agent ergonomics: picking an extension language specifically because both humans and coding agents can iterate on it live.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/stencil_labs/status/2134555148286632428">Tern 1.0: a Rust native neoterminal without Chromium</a></h3>
+<p class="meta"><span class="who">Stencil (@stencil_labs)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source release (MIT)</span></p>
+<p>Stencil released <a href="https://stencil.so/tern">Tern 1.0</a> under MIT—a Rust native workspace across macOS, Windows, Linux, iOS, Android, and Web that renders diffs, diagrams, and web pages using its own UI toolkit instead of Electron. It boots interactively in ~150 ms, survives quits and reboots via a persistent daemon, and supports remote sessions over QUIC.</p>
+<p class="why"><strong>Why it matters:</strong> Between Ghostty, Rex, and now Tern, the 'native workspace with persistent remote blocks' category is heating up fast—and QUIC session persistence is tailor-made for SSHing into hero-box.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/Cyb3ristic/status/2135451264108671230">wasmshake.wasm: tree-shaking compiled WebAssembly binaries</a></h3>
+<p class="meta"><span class="who">Cyberistic (@Cyb3ristic)</span><span class="sep" aria-hidden="true">·</span><span class="type">tool demo</span></p>
+<p>Cyberistic demoed <code>wasmshake.wasm</code>, combining static call-graph shaking with profile-guided optimization to shrink compiled Wasm binaries—taking ffmpeg from 30.6 MB down to 997 KB—plus SIMD/WebGPU lifting, TypeScript type generation, and a self-healing fallback mode for Cloudflare Workers and Rivet.</p>
+<p class="why"><strong>Why it matters:</strong> A wild piece of binary-shrinking engineering; turning multi-megabyte C/C++ toolchains into sub-megabyte edge workers opens up media processing on tiny runtimes.</p>
+</article></div></section>
+<section class="section" aria-labelledby="local-mac-agents-models-inside-fonts"><h2 class="section-label" id="local-mac-agents-models-inside-fonts">Local Mac agents &amp; models inside fonts</h2>
+<div class="grid"><article class="story"><h3><a href="https://x.com/KamilPyc/status/2135131770118909999">Skyfall: an 82 ms open-source Mac computer-use agent on Apple's Neural Engine</a></h3>
+<p class="meta"><span class="who">Kamil Pyć (@KamilPyc)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-source demo</span></p>
+<p>Kamil Pyć built Skyfall, an open-source macOS computer-use agent that runs 100% locally on Apple's Neural Engine via Core AI acceleration, controlling the Mac in as little as 82 ms. He pitches it as a $0, zero-cloud alternative to Skydive that is 2–3x faster than cloud-based open-source options and fits comfortably in 24 GB of unified memory.</p>
+<p class="why"><strong>Why it matters:</strong> Sub-100 ms local computer use on Apple Silicon changes the feel of desktop automation from sluggish remote control to something actually interactive.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/michael_chomsky/status/2135554079753711864">Slop Sans: a 697 KB OpenType font that underlines AI slop</a></h3>
+<p class="meta"><span class="who">Michael (@michael_chomsky)</span><span class="sep" aria-hidden="true">·</span><span class="type">experimental font</span></p>
+<p>Inspired by Shu Ding's Geist Mono Highlight, Michael distilled a 9B-parameter slop-detection model into OpenType positioning tables inside a 697 KB font. The model encodes its predictions in glyph widths and underlines AI slop live as you type—with zero JavaScript.</p>
+<p class="why"><strong>Why it matters:</strong> Pure creative-systems joy: a reminder that layout engines are Turing-adjacent weird machines if you're stubborn enough to compile weights into them.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/abhijay_cloaked/status/2135855426356858972">Cloaked Sans PII: live PII redaction inside a 190 KB font</a></h3>
+<p class="meta"><span class="who">Abhijay (@abhijay_cloaked)</span><span class="sep" aria-hidden="true">·</span><span class="type">experimental font</span></p>
+<p>Taking the embedded-font-model idea straight to security, Abhijay hand-generated a 190 KB font neuron by neuron—zero training cycles, 1/55th the size and 17x faster than a comparable model—that live-redacts and spoofs names, emails, and SSNs anywhere a font can load. He frames it as a visual defense layer against screen-reading computer-use agents.</p>
+<p class="why"><strong>Why it matters:</strong> Clever adversarial angle on the computer-use wave: if agents read pixels, visual-layer redaction becomes a real security boundary.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/zqkrq/status/2135875835244454154">Stet: a 27B human-voice writing model trained for $40</a></h3>
+<p class="meta"><span class="who">zakra (@zqkrq)</span><span class="sep" aria-hidden="true">·</span><span class="type">model experiment</span></p>
+<p>Wanting cleaner copy for sites built by Aicher, zakra trained a 27B open-weights English writing model called Stet on pre-2022 human text using a single GPU for about $40. Sample outputs topped their benchmarks and passed the newly released Pangram 4.2 detector as 100% human-written.</p>
+<p class="why"><strong>Why it matters:</strong> A tidy data point on how cheaply targeted post-training on clean pre-LLM corpora can strip out default model cadence.</p>
+</article>
+<article class="story"><h3><a href="https://x.com/KarstenPalmer/status/2134320691990368725">EcoHuman-1 &amp; EcoSlop-9B: open-weights slop checking and humanizing</a></h3>
+<p class="meta"><span class="who">Karsten Palmer (@KarstenPalmer)</span><span class="sep" aria-hidden="true">·</span><span class="type">open-weights release</span></p>
+<p>Karsten Palmer released EcoHuman-1 and EcoSlop-9B with free open weights on Hugging Face (no waitlist, no paywall, no user data trained on), claiming wins over Pangram, GPTZero, Emulate, Prose, and Morph Prism for checking and humanizing AI-sounding prose.</p>
+<p class="why"><strong>Why it matters:</strong> Alongside Slop Sans and Stet, it's clear 'anti-slop' has graduated from a meme into its own open-weights model ecosystem.</p>
+</article></div></section>
+<section class="section also-saved" aria-labelledby="also-saved"><h2 class="section-label" id="also-saved">Also saved</h2>
+<ul class="also-list"><li><a href="https://x.com/beamnxw/status/2136275359213494741">Anthropic's open-source Claude Code GitHub Action (anthropics/claude-code-action)</a><span class="by">beamnxw (@beamnxw) · GitHub repo pointer</span></li><li><a href="https://x.com/yes_iam_harry/status/2134684640925667346">3 Things I Learned Building a $500K One-Person Software Business in 1 Year</a><span class="by">Harry (@yes_iam_harry) · X article</span></li><li><a href="https://x.com/pontusab/status/2134279369204158833">Prompt for getting a website to 100/100 PageSpeed</a><span class="by">Pontus Abrahamsson (@pontusab) · prompt screenshot</span></li><li><a href="https://x.com/bitan_builds/status/2136065279038029899">Cat Cursor: a desktop cursor app with a cat that meows on volume changes</a><span class="by">bitan paul (@bitan_builds) · fun desktop app</span></li><li><a href="https://x.com/P2Pwriter/status/2135438336143798445">Michael Hewitt's 'How to Articulate Your Thoughts Like the Top 0.01%'</a><span class="by">Emma Habiba (@P2Pwriter) · quoted X article</span></li><li><a href="https://x.com/SahilBloom/status/2134999197296271591">Just pay the damn toll: why the struggle is the cost of entry</a><span class="by">Sahil Bloom (@SahilBloom) · short essay</span></li><li><a href="https://x.com/AlexHormozi/status/2136086849206853715">Courage, relentlessness, and speed over intelligence and talent</a><span class="by">Alex Hormozi (@AlexHormozi) · one-liner</span></li></ul></section>
+<section class="pick" aria-labelledby="pick"><h2 class="section-label" id="pick">Pick of the week</h2>
+<p><strong><a href="https://x.com/michael_chomsky/status/2135554079753711864">Pick of the week</a>.</strong> Michael's Slop Sans. Distilling a 9B-parameter AI-slop detector into 697 KB of OpenType positioning tables so your typeface literally underlines clichés as you type—with zero JavaScript—is peak glorious misuse of a 1990s typography spec. Paired with Cloaked Sans PII two days later, 'shove the model in a font' is officially the weirdest micro-trend of December.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><em>Bookmark Digest · built from all 25 bookmarks saved Dec 19–25 · <a href="../">All issues</a> · <a href="2026-12-19.html">Previous issue: Dec 19, 2026</a> · see you Saturday.</em></div></footer>
+</body></html>
